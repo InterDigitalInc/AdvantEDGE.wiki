@@ -1,7 +1,7 @@
 # [Home](https://github.com/InterDigitalInc/AdvantEDGE/wiki)
 # Concepts
-## [Platform](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
-## [Frontend](https://github.com/InterDigitalInc/AdvantEDGE/wiki/frontend-concepts)
+### [Platform](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
+### [Frontend](https://github.com/InterDigitalInc/AdvantEDGE/wiki/frontend-concepts)
 # Setup
-## [Runtime environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
-## 
+### [Runtime environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
+### 
