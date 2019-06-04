@@ -5,5 +5,5 @@
 # Setup
 ### [Runtime environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
 ### 
-# meepctl tool
-### [manpage](https://github.com/InterDigitalInc/AdvantEDGE/wiki/meepctl)
+# Tools
+### [meepctl](https://github.com/InterDigitalInc/AdvantEDGE/wiki/meepctl)
