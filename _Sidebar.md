@@ -6,4 +6,4 @@
 ### [Runtime environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
 ### 
 # Tools
-### [meepctl](https://github.com/InterDigitalInc/AdvantEDGE/wiki/meepctl.md)
+### [meepctl](https://github.com/InterDigitalInc/AdvantEDGE/wiki/meepctl)
