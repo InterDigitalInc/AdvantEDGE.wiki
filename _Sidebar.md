@@ -16,4 +16,4 @@
 ### [Edge app. types](https://github.com/InterDigitalInc/AdvantEDGE/wiki/edge-app-types)
 ### [State transfer](https://github.com/InterDigitalInc/AdvantEDGE/wiki/state-transfer)
 # Tools
-### [meepctl](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/meepctl/meepctl.mdo
+### [meepctl](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/meepctl/meepctl.md)
