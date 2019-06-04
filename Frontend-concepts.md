@@ -15,7 +15,7 @@ Execution   | <li> Scenario deployment <li>Mobility events <li>Network Character
 Monitor     | Monitoring dashboards
 Settings    | General parameters e.g. automatic scenario refresh
 
-For more details on concepts mentioned in the above table please refer to [AdvantEDGE concepts](https://github.com/idcc-dev/AdvantEDGE/blob/master/docs/concepts.md)
+For more details on concepts mentioned in the above table please refer to [AdvantEDGE platform concepts](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
 
 The state of the application has fields for the configuration, Execution and Settings page and also has a ```ui``` field which describes some high-level states of the UI, such as which page the user is curently on, among others.
 
