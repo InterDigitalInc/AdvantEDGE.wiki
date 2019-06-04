@@ -6,6 +6,7 @@
 ### [Runtime environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
 ### [Dev. environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/development-environment)
 # Use
+### https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-advantedge
 ### [Deploy AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deploy-advantedge)
 ### [GUI overview](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gui-overview)
 ### [Scenario monitoring](https://github.com/InterDigitalInc/AdvantEDGE/wiki/scenario-monitoring)
