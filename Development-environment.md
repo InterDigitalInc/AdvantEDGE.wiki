@@ -2,7 +2,7 @@ AdvantEDGE development environment prerequisites:
 
 - [Ubuntu](#ubuntu)
 - [Go Toolchain](#go-toolchain)
-- [Node.js & npm](#nodejs-npm)
+- [Node.js & npm](#nodejs---npm)
 - [Linters](#linters)
 - [IDE](#IDE)
 
