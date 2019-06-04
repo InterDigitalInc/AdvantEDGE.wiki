@@ -5,8 +5,7 @@ The following steps explain how to configure monitoring.
 
 ## Pre-requisites
 
-- Familiarize with [AdvantEDGE Concepts](../concepts.md)
-- [Deploy AdvantEDGE](../deploy.md)
+- [Deploy AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deploy-advantedge)
 
 ## Elastic Stack
 
