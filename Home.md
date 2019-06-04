@@ -24,7 +24,7 @@ AdvantEDGE is a Mobile Edge Emulation Platform (MEEP) that runs on Docker & Kube
 
 An understanding of some AdvantEDGE concepts is helpful towards effectively using the platform and understanding how it works.
 
-Before getting started we recommend familiarity with key [AdvantEDGE concepts](https://github.com/InterDigitalInc/AdvantEDGE/wiki/concepts)
+Before getting started we recommend familiarity with key [AdvantEDGE concepts](https://github.com/InterDigitalInc/AdvantEDGE/wiki/Platform-concepts)
 
 ## Getting started
 
