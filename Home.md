@@ -45,7 +45,7 @@ Before getting started we recommend familiarity with key [AdvantEDGE platform co
     tar -zxvf advantedge.<version>.linux-amd64.tar.gz
     ```
 
-- Setup [*meepctl*](docs/meepctl/meepctl.md) tool
+- Setup [*meepctl*](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/meepctl/meepctl.md) tool
   - Copy to an executable path
     ```
     sudo cp ~/AdvantEDGE/bin/meepctl/meepctl /usr/local/bin/
