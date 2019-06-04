@@ -1,5 +1,3 @@
-# AdvantEDGE Concepts
-## Goal
 - [Micro-service architecture](#micro-service-architecture)
 - [Macro-network model](#macro-network-model)
 - [Network characteristics](#network-characteristics)
