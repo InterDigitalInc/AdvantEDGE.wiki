@@ -1,2 +1,3 @@
 * [Home](https://github.com/InterDigitalInc/AdvantEDGE/wiki)
-* [Concepts](https://github.com/InterDigitalInc/AdvantEDGE/wiki/concepts)
+* [Platform Concepts](https://github.com/InterDigitalInc/AdvantEDGE/wiki/concepts)
+* [Frontend concepts](https://github.com/InterDigitalInc/AdvantEDGE/wiki/)
