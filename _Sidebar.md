@@ -4,7 +4,7 @@
 ### [Frontend](https://github.com/InterDigitalInc/AdvantEDGE/wiki/frontend-concepts)
 # Setup
 ### [Runtime environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
-### [Build environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-environment)
+### [Development environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-environment)
 # Use
 ### [Deploy AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deploy)
 # Tools
