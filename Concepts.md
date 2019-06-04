@@ -1,3 +1,5 @@
+![AdvantEDGE-logo](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/images/AdvantEDGE-logo_Blue-01.png)
+
 - [Micro-service architecture](#micro-service-architecture)
 - [Macro-network model](#macro-network-model)
 - [Network characteristics](#network-characteristics)
