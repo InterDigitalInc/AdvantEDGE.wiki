@@ -1,5 +1,3 @@
-Guidance on deploying AdvantEDGE
-
 ## Pre-requisites
 
 - setup [AdvantEDGE Runtime Environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
