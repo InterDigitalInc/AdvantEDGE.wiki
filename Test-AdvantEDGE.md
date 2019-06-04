@@ -1,12 +1,10 @@
 The AdvantEDGE platform currently supports end-to-end testing using [Cypress](https://www.cypress.io/). This Node-based JavaScript testing tool simulates user interactions with the frontend and validates expected UI updates. It captures DOM snapshots for each event and allows for quick debugging of issues within the browser.
 
 ## Prerequisites
-
-- Set up [AdvantEDGE Development Environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/development-environment)
-- Set up [AdvantEDGE Run-time Environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
+- Set up [Run-time Environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
+- Set up [Development Environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/development-environment)
 
 ## Set up testing environment
-
 Before running the tests, do the following:
 
 - [Build AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-advantedge)
