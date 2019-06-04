@@ -20,7 +20,7 @@ meepctl - CLI application to control the AdvantEDGE platform
 
 ### SEE ALSO
 
-* [meepctl build](meepctl_build.md)	 - Build core components
+* [meepctl build](meepctl_build)	 - Build core components
 * [meepctl config](meepctl_config.md)	 - Config allows to manage meep environment configuration
 * [meepctl delete](meepctl_delete.md)	 - Delete containers from the K8s cluster
 * [meepctl deploy](meepctl_deploy.md)	 - Deploy containers on the K8s cluster
