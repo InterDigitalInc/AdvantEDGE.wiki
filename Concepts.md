@@ -24,7 +24,7 @@ _Scenario_ | containers implementing an edge application use case
 
 
 High-level overview of AdvantEDGE micro-service architecture
-![micro-service arch.](./images/architecture.png)
+![micro-service arch.](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/images/architecture.png)
 
 AdvantEDGE components have the following roles:
 
@@ -44,7 +44,7 @@ _Elastic Stack_ | dep. | Monitoring pipeline
 
 ## Macro-network model
 AdvantEDGE uses the following model to define a scenario.
-![macro-network model](./images/model.png)
+![macro-network model](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/images/model.png)
 
 Layer | Description
 ---------|------------
