@@ -64,7 +64,7 @@ go version
 #   go version go1.12.4 linux/amd64
 ```
 
-## Node.js & npm
+## Node.js - npm
 
 We use the _How To Install Using NVM_ method from [here](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04)
 
