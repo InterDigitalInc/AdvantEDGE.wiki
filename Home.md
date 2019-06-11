@@ -32,7 +32,7 @@ Before getting started we recommend familiarity with key [AdvantEDGE platform co
 
 - Clone the AdvantEDGE repo
   ```
-  git clone https://github.com/<your-fork>/AdvantEDGE.git
+  git clone https://github.com/InterDigitalInc/AdvantEDGE.git
   ```
   > **Note:** Assumes local gitdir = `~/AdvantEDGE`
 
