@@ -184,10 +184,16 @@ kubeadm join --token <token> <master-ip>:<master-port> --discovery-token-ca-cert
 # Configure the worker node
 mkdir ~/.kube
 scp <user>@<master-ip>:~/.kube/config ~/.kube/
+```
 
+###### STEP 9 - Configure Docker Registry
+
+Each node (master & worker) must be able to access the docker registry where container images are stored. By default, we install and use a private cluster registry. To enable access to the registry, run the following commands on each node:
+
+```
 # Add docker registry to known hosts (not required if using public registry)
 # Add the following line to /etc/hosts
-# <Cluster IP>   meep-docker-registry
+# <Master Node IP>   meep-docker-registry
 sudo vi /etc/hosts
 
 # Add K8s CA to list of trusted CAs
