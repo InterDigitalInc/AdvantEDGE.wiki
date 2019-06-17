@@ -199,6 +199,9 @@ sudo vi /etc/hosts
 # Add K8s CA to list of trusted CAs
 sudo cp /etc/kubernetes/pki/ca.crt /usr/local/share/ca-certificates/kubernetes-ca.crt
 sudo update-ca-certificates
+
+# Reboot node to apply changes
+sudo reboot
 ```
 
 ## Helm
