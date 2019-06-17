@@ -1,9 +1,20 @@
 AdvantEDGE runtime environment prerequisites:
 
+- [Hardware Requirements](#hardware-requirements)
 - [Ubuntu](#ubuntu)
 - [Dockers](#dockers)
 - [Kubernetes](#kubernetes)
 - [Helm](#helm)
+
+## Hardware Requirements
+
+Typical Recommended System to support a single node K8s installation:
+
+- Ubuntu 16.04 LTS
+- Intel I7-8750H ~4GHz
+- 16GB RAM (32GB better)
+- 500 GB Hard-disk (SSD preferred)
+- Ethernet/WLAN
 
 ## Ubuntu
 
@@ -150,6 +161,38 @@ kubectl taint nodes --all node-role.kubernetes.io/master-
 
 ```
 echo "source <(kubectl completion bash)" >> ~/.bashrc
+```
+
+###### STEP 8 - Optionally add worker nodes to K8s cluster [(details)](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/)
+
+On the master node:
+
+```
+# Create token for worker nodes to join
+kubeadm token create
+
+# Get CA certificate token hash
+openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | openssl dgst -sha256 -hex | sed 's/^.* //'
+```
+
+On each worker node:
+
+```
+# Join worker node
+kubeadm join --token <token> <master-ip>:<master-port> --discovery-token-ca-cert-hash sha256:<hash>
+
+# Configure the worker node
+mkdir ~/.kube
+scp <user>@<master-ip>:~/.kube/config ~/.kube/
+
+# Add docker registry to known hosts (not required if using public registry)
+# Add the following line to /etc/hosts
+# <Cluster IP>   meep-docker-registry
+sudo vi /etc/hosts
+
+# Add K8s CA to list of trusted CAs
+sudo cp /etc/kubernetes/pki/ca.crt /usr/local/share/ca-certificates/kubernetes-ca.crt
+sudo update-ca-certificates
 ```
 
 ## Helm

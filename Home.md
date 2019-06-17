@@ -24,11 +24,11 @@ AdvantEDGE is a Mobile Edge Emulation Platform (MEEP) that runs on Docker & Kube
 
 An understanding of some AdvantEDGE concepts is helpful towards effectively using the platform and understanding how it works.
 
-Before getting started we recommend familiarity with key [AdvantEDGE platform concepts](https://github.com/InterDigitalInc/AdvantEDGE/wiki/Platform-concepts)
+Before getting started we recommend familiarity with key [AdvantEDGE platform concepts](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
 
 ## Getting started
 
-- [Setup runtime environment (Ubuntu/Dockers/Kubernetes/Helm)](docs/setup_runtime.md)
+- [Setup runtime environment (Ubuntu/Dockers/Kubernetes/Helm)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
 
 - Clone the AdvantEDGE repo
   ```
@@ -55,23 +55,25 @@ Before getting started we recommend familiarity with key [AdvantEDGE platform co
     meepctl config set --ip <your-node-ip> --gitdir /home/<user>/AdvantEDGE
     ```
 
-- [Deploy AdvantEDGE](docs/deploy.md)
+- [Deploy AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deploy-advantedge)
 
-- [Use AdvantEDGE](docs/use.md)
+- Use AdvantEDGE
+  - Configure, deploy & monitor scenarios as defined in wiki **USE** section
+  - Start with [basic operations](https://github.com/InterDigitalInc/AdvantEDGE/wiki/basic-operation)
 
 ## Building
 
-- [Setup development environment (Ubuntu/Go/Node.js/NPM/Linters)](docs/setup_dev.md)
+- [Setup development environment (Ubuntu/Go/Node.js/NPM/Linters)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/development-environment)
 
 - Clone the AdvantEDGE repo<br>
   `git clone https://github.com/<your-fork>/AdvantEDGE.git`<br>
   (*assuming local gitdir =* `~/AdvantEDGE`)
 
-- [Build AdvantEDGE](docs/build.md)
+- [Build AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-advantedge)
 
 ## Testing
 
-The AdvantEDGE platform test procedures are described [here](docs/testing.md)
+The AdvantEDGE platform test procedures are described [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/test-advantedge)
 
 ## Upstream communication
 

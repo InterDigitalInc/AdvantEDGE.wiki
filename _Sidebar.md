@@ -18,7 +18,7 @@
 # Modify
 ### [Build AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-advantedge)
 ### [Test AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/test-advantedge)
-# Ressources
+# Resources
 ### [meepctl CLI tool](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/meepctl/meepctl.md)
 ### [Demo1 example scenario](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/examples/demo1/README.md)
 ### [Demo2 example scenario](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/examples/demo2/README.md)
