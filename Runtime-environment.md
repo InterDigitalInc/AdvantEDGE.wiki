@@ -200,6 +200,9 @@ sudo vi /etc/hosts
 sudo cp /etc/kubernetes/pki/ca.crt /usr/local/share/ca-certificates/kubernetes-ca.crt
 sudo chmod 644 /usr/local/share/ca-certificates/kubernetes-ca.crt
 sudo update-ca-certificates
+
+# Restart docker daemon
+sudo service docker restart
 ```
 
 ## Helm
