@@ -88,7 +88,7 @@ sudo apt-get install build-essential libssl-dev
 ###### STEP 2 - Download & install NVM
 
 ```
-curl -sL https://raw.githubusercontent.com/creationix/nvm/v0.34.0/install.sh -o install_nvm.sh
+curl -skL https://raw.githubusercontent.com/creationix/nvm/v0.34.0/install.sh -o install_nvm.sh
 bash install_nvm.sh
 ```
 
@@ -144,13 +144,13 @@ How we do it:
 ###### STEP 1 - Install ESLint globally
 
 ```
-sudo npm install -g eslint
+npm install -g eslint
 ```
 
 ###### STEP 2 - Install ESLint React plugin
 
 ```
-sudo npm install -g eslint-plugin-react
+npm install -g eslint-plugin-react
 ```
 
 ###### STEP 3 - Verify install
