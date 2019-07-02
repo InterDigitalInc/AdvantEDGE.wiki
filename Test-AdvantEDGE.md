@@ -63,7 +63,8 @@ The following is a summary of the steps to enable code coverage measurement in A
 - Dockerize: `meepctl dockerize all`
 - Deploy for code coverage: `meepctl deploy core --codecov`
 - Execute testing - use Cypress, manual or any desired system test
-- Once testing is completed, you **need to stop the micro-services gracefully**: `meepctl delete core`
+Once testing is completed
+- **Stop the micro-services gracefully**: `meepctl delete core`
 > Build, dockerize  & deploy will instrument and execute core micro-services so they measure code coverage.
 > When terminated gracefully, the core micro-services will store the code coverage result in the following location: `~/.meep/codecov/<micro-service-name>/codecov-<micro-service-name>.out`
 - For convenience, code coverage reports can be generated using `meepctl test`
