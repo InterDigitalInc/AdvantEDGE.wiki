@@ -54,3 +54,17 @@ npm run cy:open
 >Default AdvantEDGE URL used by cypress is http://127.0.0.1:30000<br>
 >To run tests using another deployment:<br>
 >`npm run cy:open -- --env meep_url="http://<Node IP>:<MEEP FE port>"`
+
+## Code Coverage
+AdvantEDGE core mocro-services can be instrumented with code coverage instrumentation; when used in conjunction with Cypress or other system tests (manual or proprietary), it will provide an overview of the code coverage.
+
+The following is a summary of the steps to enable code coverage measurement in AdvantEDGE:
+- Build for code coverage: `meepctl build core --codecov`
+- Dockerize: `meepctl dockerize all`
+- Deploy for code coverage: `meepctl deploy core --codecov`
+- Execute testing - use Cypress, manual or any desired system test
+- Once testing is completed, you **need to stop the micro-services gracefully**: `meepctl delete core'
+> Build, dockerize  & deploy will instrument and execute core micro-services so they measure code coverage.
+> When terminated gracefully, the core micro-services will store the code coverage result in the following location: `~/.meep/codecov/<micro-service-name>/codecov-<micro-service-name>.out`
+- For convenience, code coverage reports can be generated using `meepctl test`
+
