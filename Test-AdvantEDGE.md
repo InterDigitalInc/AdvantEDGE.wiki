@@ -56,7 +56,7 @@ npm run cy:open
 >`npm run cy:open -- --env meep_url="http://<Node IP>:<MEEP FE port>"`
 
 ## Code Coverage
-AdvantEDGE core mocro-services can be instrumented with code coverage instrumentation; when used in conjunction with Cypress or other system tests (manual or proprietary), it will provide an overview of the code coverage.
+AdvantEDGE core micro-services can be instrumented with code coverage instrumentation; when used in conjunction with Cypress or other system tests (manual or proprietary), it will provide an overview of the code coverage.
 
 The following is a summary of the steps to enable code coverage measurement in AdvantEDGE:
 - Build for code coverage: `meepctl build core --codecov`
