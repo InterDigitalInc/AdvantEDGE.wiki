@@ -14,7 +14,11 @@ cd ~/AdvantEDGE/go-apps/meepctl
 A first time install of meepctl must also be configured.
 
 ```
-meepctl config set --ip <your-node-ip> --gitdir /home/<user>/AdvantEDGE
+meepctl config ip <your-node-ip>
+meepctl config gitdir /home/<user>/AdvantEDGE
+
+# To view current meepctl configuration
+meepctl config
 ```
 
 ## Build AdvantEDGE micro-services
