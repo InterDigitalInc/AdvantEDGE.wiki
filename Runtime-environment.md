@@ -5,6 +5,7 @@ AdvantEDGE runtime environment prerequisites:
 - [Dockers](#dockers)
 - [Kubernetes](#kubernetes)
 - [Helm](#helm)
+- [GPU Support](#gpu-support)
 
 ## Hardware Requirements
 
@@ -262,4 +263,145 @@ helm init --service-account tiller --upgrade
 helm repo add incubator https://kubernetes-charts-incubator.storage.googleapis.com/
 
 helm repo update
+```
+
+## GPU Support
+
+### NVIDIA
+
+In order for Kubernetes to be aware of available GPU resources on its nodes, each host with a GPU must install the necessary drivers and vendor-specific device plugin. Also, the docker container runtime must be changed to make the GPUs visible within the containers. More information can be found in this [blog post](https://devblogs.nvidia.com/gpu-containers-runtime/).
+
+We use the following procedures:
+
+- [NVIDIA CUDA Installation Guide for Linux](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)
+- [NVIDIA Container Runtime for Docker](https://github.com/NVIDIA/nvidia-docker)
+- [NVIDIA Device Plugin for Kubernetes](https://github.com/nvidia/k8s-device-plugin)
+
+Versions we use:
+
+- CUDA: 10.1
+- Container Runtime: 2.0.3
+- Device Plugin: 1.0.0-beta
+
+How we do it:
+
+###### STEP 1 - Install NVIDIA drivers & CUDA
+
+```
+# Verify You Have a CUDA-Capable GPU
+lspci | grep -i nvidia
+
+# Verify the System Has gcc Installed
+gcc --version
+
+# Verify the System has the Correct Kernel Headers and Development Packages Installed
+sudo apt-get install linux-headers-$(uname -r)
+
+# Download the NVIDIA CUDA Toolkit
+# http://developer.nvidia.com/cuda-downloads
+
+# Install repository meta-data
+# sudo dpkg -i cuda-repo-<distro>_<version>_<architecture>.deb
+sudo dpkg -i cuda-repo-ubuntu1604-10-1-local-10.1.168-418.67_1.0-1_amd64.deb
+
+# Installing the CUDA public GPG key
+# sudo apt-key add /var/cuda-repo-<version>/7fa2af80.pub
+sudo apt-key add /var/cuda-repo-10-1-local-10.1.168-418.67/7fa2af80.pub
+
+# Update the Apt repository cache
+sudo apt-get update
+
+# Install CUDA
+sudo apt-get install cuda
+
+# Add the following lines to ~/.profile:
+export PATH=/usr/local/cuda-10.1/bin:/usr/local/cuda-10.1/NsightCompute-2019.3${PATH:+:${PATH}}
+export LD_LIBRARY_PATH=/usr/local/cuda-10.1/lib64 ${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+
+# Install Persistence Daemon
+/usr/bin/nvidia-persistenced --verbose
+
+# Install cuda samples in home directory
+cuda-install-samples-10.1.sh ~
+
+# Build samples
+cd ~/NVIDIA_CUDA-10.1_Samples/
+make
+
+# Run deviceQuery binary
+./bin/<path to deviceQuery>/deviceQuery
+```
+
+>**NOTE:** you may need to install legacy drivers on older systems
+
+###### STEP 2 - Install NVIDIA Container Runtime
+
+Install nvidia-docker2:
+
+```
+# If you have nvidia-docker 1.0 installed: we need to remove it and all existing GPU containers
+docker volume ls -q -f driver=nvidia-docker | xargs -r -I{} -n1 docker ps -q -a -f volume={} | xargs -r docker rm -f
+sudo apt-get purge -y nvidia-docker
+
+# Add the package repositories
+curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | \
+  sudo apt-key add -
+distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | \
+  sudo tee /etc/apt/sources.list.d/nvidia-docker.list
+sudo apt-get update
+
+# Install nvidia-docker2 and reload the Docker daemon configuration
+sudo apt-get install -y nvidia-docker2
+sudo pkill -SIGHUP dockerd
+
+# Test nvidia-smi with the latest official CUDA image
+docker run --runtime=nvidia --rm nvidia/cuda:10.1-base nvidia-smi
+```
+
+Update the default docker runtime by setting the following in `/etc/docker/daemon.json`:
+
+```
+{
+    "default-runtime": "nvidia",
+    "runtimes": {
+        "nvidia": {
+            "path": "/usr/bin/nvidia-container-runtime",
+            "runtimeArgs": []
+        }
+    }
+}
+```
+
+Restart the docker daemon to apply changes:
+
+```
+sudo systemctl restart docker
+
+# Test nvidia-smi with the latest official CUDA image
+docker run --rm nvidia/cuda:10.1-base nvidia-smi
+```
+
+###### STEP 3 - Install NVIDIA device plugin for Kubernetes
+
+Install the device plugin DaemonSet using the following command:
+
+```
+kubectl create -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/1.0.0-beta/nvidia-device-plugin.yml
+```
+
+###### STEP 4 - Deploy a scenario requiring GPU resources
+
+This can be done via AdvantEDGE frontend scenario configuration by selecting the number of requested GPUs for a specific application (GPU type must be set to _NVIDIA_). The application image must include or be based on an official NVIDIA image containing the CUDA toolkit. DockerHub images can be found [here](https://hub.docker.com/r/nvidia/cuda/).
+
+GPU resources may also be requested via user charts in the configured AdvantEDGE scenario by adding the following lines to the container specification:
+
+```
+spec:
+  containers:
+    - name: <container name>
+      image: nvidia/cuda:<version>
+      resources:
+        limits:
+          nvidia.com/gpu: <# of requested GPUs. E.g. 1>
 ```
