@@ -52,7 +52,8 @@ Before getting started we recommend familiarity with key [AdvantEDGE platform co
     ```
   - Configure
     ```
-    meepctl config set --ip <your-node-ip> --gitdir /home/<user>/AdvantEDGE
+    meepctl config ip <your-node-ip>
+    meepctl config gitdir /home/<user>/AdvantEDGE
     ```
 
 - [Deploy AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deploy-advantedge)
