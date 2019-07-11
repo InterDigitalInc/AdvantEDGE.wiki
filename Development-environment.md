@@ -144,7 +144,7 @@ How we do it:
 ###### STEP 1 - Install ESLint globally
 
 ```
-npm install -g eslint
+npm install -g eslint@5.16.0
 ```
 
 ###### STEP 2 - Install ESLint React plugin
