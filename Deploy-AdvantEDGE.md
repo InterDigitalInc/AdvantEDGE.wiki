@@ -24,6 +24,9 @@ AdvantEDGE micro-services are classified in two groups: _core_ & _dependencies_.
 The first step is to deploy the _dependencies_. The following command creates the micro-services required to run AdvantEDGE on a K8s cluster (e.g. docker registry, Elastic Stack, etc).
 
 ```
+# Temporary meepctl patch to manually create certificate directory if it does not exist
+mkdir -p ~/.meep/certs
+
 meepctl deploy dep
 ```
 
