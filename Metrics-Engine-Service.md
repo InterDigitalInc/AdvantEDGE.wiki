@@ -88,7 +88,7 @@ string format supporting: "2019-07-23T18:27:20.575Z" or "now" or "now-{integer}[
 ## Examples
 - v1/metrics?startTime=now-6s
 - v1/metrics/latency?startTime=now-100s&stopTime=now-10s
-- v1/metrics/*/*/*
+- v1/metrics/\*/\*/\*
 - v1/metrics/latency/ue1/zone1-edge1?startTime=2019-07-23T18:27:20.575Z&stopTime=2019-07-23T18:28:20.575Z
 
 
