@@ -53,7 +53,7 @@ We use the kubeadm method from [here](https://kubernetes.io/docs/setup/independe
 
 Versions we use:
 
-- 1.13, 1.14
+- 1.13, 1.14, 1.15
 
 >**IMPORTANT NOTE**<br>
 K8s deployment has a dependency on the node's IP address.<br>
