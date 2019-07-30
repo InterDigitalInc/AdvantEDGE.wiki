@@ -84,7 +84,8 @@ kubectl get pods
 When finished using AdvantEDGE:
 
 ```
-meepctl delete all
+meepctl delete core
+meepctl delete dep
 ```
 
 ###### Note
