@@ -99,7 +99,7 @@ meep-redis-slave-57779dd978-2g485            1/1     Running   0          2m54s
 meep-tc-engine-587b784fb4-krw8z              1/1     Running   1          20s
 meep-webhook-678db59d7d-jrdg8                1/1     Running   0          17s
 ```
-Alternatively, a green indicator on the top right corner of the frontend indicates that all the pods are running.\n
+Alternatively, a green indicator on the top right corner of the frontend indicates that all the pods are running.<br>
 If some pods are not, indicator will be red & hovering indicates which pods are missing.
 
 When finished using AdvantEDGE:
