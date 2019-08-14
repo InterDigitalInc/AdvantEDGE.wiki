@@ -76,10 +76,31 @@ meepctl deploy core
 Alternatively `meepctl deploy core --force` achieves the same result.
 
 Our favorite command to verify if everything is running
+```
+kubectl get pods | grep meep
 
+meep-couchdb-couchdb-0                       2/2     Running   0          2m56s
+meep-ctrl-engine-86d9c74c9b-6blbn            1/1     Running   0          23s
+meep-docker-registry-6f845578dd-kmfgm        1/1     Running   0          3m1s
+meep-elasticsearch-client-68dc699587-cplr8   1/1     Running   0          3m1s
+meep-elasticsearch-data-0                    1/1     Running   0          3m1s
+meep-elasticsearch-master-0                  1/1     Running   0          3m1s
+meep-elasticsearch-master-1                  1/1     Running   0          118s
+meep-filebeat-vvgdx                          1/1     Running   0          2m56s
+meep-kibana-7654648664-fsrwz                 1/1     Running   0          2m59s
+meep-kube-state-metrics-bc79c7c87-wjfxb      1/1     Running   0          2m53s
+meep-loc-serv-7cbbf59b55-729rw               1/1     Running   1          21s
+meep-metricbeat-fffd56479-ppw4p              1/1     Running   0          2m52s
+meep-metricbeat-xvhh9                        1/1     Running   0          2m52s
+meep-mg-manager-677c67d8-pr42q               1/1     Running   1          19s
+meep-mon-engine-7c8f877bdd-p2bx4             1/1     Running   1          22s
+meep-redis-master-0                          1/1     Running   0          2m54s
+meep-redis-slave-57779dd978-2g485            1/1     Running   0          2m54s
+meep-tc-engine-587b784fb4-krw8z              1/1     Running   1          20s
+meep-webhook-678db59d7d-jrdg8                1/1     Running   0          17s
 ```
-kubectl get pods
-```
+Alternatively, a green indicator on the top right corner of the frontend indicates that all the pods are running.\n
+If some pods are not, indicator will be red & hovering indicates which pods are missing.
 
 When finished using AdvantEDGE:
 
