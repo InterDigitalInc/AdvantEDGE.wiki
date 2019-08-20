@@ -32,7 +32,7 @@ We typically use the convenience script procedure for the community edition from
 
 Versions we use:
 
-- 17.03, 18.03, 18.09
+- 17.03, 18.03, 18.09, 19.03
 
 How we do it:
 
@@ -86,15 +86,14 @@ cat > ~/daemon.json <<EOF
 }
 EOF
 
-# 
+# Copy daemon config
 sudo mv ~/daemon.json /etc/docker
 
-#
+# Create systemd entry for docker daemon
 sudo mkdir -p /etc/systemd/system/docker.service.d
 
-# Restart docker.
-sudo systemctl daemon-reload
-sudo systemctl restart docker
+# Reboot
+sudo reboot
 ```
 
 ###### STEP 3 - Install kubeadm, kubelet & kubectl [(details)](https://kubernetes.io/docs/setup/independent/install-kubeadm/#installing-kubeadm-kubelet-and-kubectl)
@@ -123,7 +122,6 @@ deb https://apt.kubernetes.io/ kubernetes-xenial main
 EOF'
 
 sudo apt-get update
-
 sudo apt-get install -y kubelet kubeadm kubectl kubernetes-cni
 
 # Lock current version
@@ -141,7 +139,13 @@ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-###### STEP 5 - Install the network add-on [(details)](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/#pod-network)
+Allow scheduling pods on master node [(details)](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/#control-plane-node-isolation)
+
+```
+kubectl taint nodes --all node-role.kubernetes.io/master-
+```
+
+Install the network add-on [(details)](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/#pod-network)
 
 We use [WeaveNet](https://www.weave.works/docs/net/latest/kubernetes/kube-addon/)
 
@@ -150,21 +154,7 @@ sudo sysctl net.bridge.bridge-nf-call-iptables=1
 kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"
 ```
 
-###### STEP 6 - Allow scheduling pods on master node [(details)](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/#control-plane-node-isolation)
-
-We currently support only single node K8s
-
-```
-kubectl taint nodes --all node-role.kubernetes.io/master-
-```
-
-###### STEP 7 - Enable kubectl auto-completion
-
-```
-echo "source <(kubectl completion bash)" >> ~/.bashrc
-```
-
-###### STEP 8 - Optionally add worker nodes to K8s cluster [(details)](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/)
+###### STEP 5 - Optionally add worker nodes to K8s cluster [(details)](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/)
 
 On the master node:
 
@@ -179,6 +169,9 @@ openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outfor
 On each worker node:
 
 ```
+# Enable Netfilter bridging
+sudo sysctl net.bridge.bridge-nf-call-iptables=1
+
 # Join worker node
 kubeadm join --token <token> <master-ip>:<master-port> --discovery-token-ca-cert-hash sha256:<hash>
 
@@ -187,7 +180,13 @@ mkdir ~/.kube
 scp <user>@<master-ip>:~/.kube/config ~/.kube/
 ```
 
-###### STEP 9 - Configure Docker Registry
+###### STEP 6 - Enable kubectl auto-completion
+
+```
+echo "source <(kubectl completion bash)" >> ~/.bashrc
+```
+
+###### STEP 7 - Configure Docker Registry
 
 Each node (master & worker) must be able to access the docker registry where container images are stored. By default, we install and use a private cluster registry. To enable access to the registry, run the following commands on each node:
 
@@ -203,7 +202,7 @@ sudo chmod 644 /usr/local/share/ca-certificates/kubernetes-ca.crt
 sudo update-ca-certificates
 
 # Restart docker daemon
-sudo service docker restart
+sudo systemctl restart docker
 ```
 
 ## Helm
