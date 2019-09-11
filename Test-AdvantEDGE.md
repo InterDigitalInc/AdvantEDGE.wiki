@@ -55,6 +55,12 @@ npm run cy:open
 >To run tests using another deployment:<br>
 >`npm run cy:open -- --env meep_url="http://<Node IP>:<MEEP FE port>"`
 
+>**NOTE**<br>
+>Cypress may crash if max inotify watchers is too low. To fix this run the command:<br>
+>`echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p`<br>
+>See details [here](https://github.com/guard/listen/wiki/Increasing-the-amount-of-inotify-watchers)
+
+
 ## Code Coverage
 AdvantEDGE core micro-services can be instrumented with code coverage instrumentation; when used in conjunction with Cypress or other system tests (manual or proprietary), it will provide an overview of the code coverage.
 
