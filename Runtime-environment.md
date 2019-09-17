@@ -319,7 +319,7 @@ nvidia-smi
 
 ###### STEP 2 - Install NVIDIA Container Runtime
 
-[NVIDIA Container Runtime for Docker](https://github.com/NVIDIA/nvidia-docker)
+We use the [NVIDIA Container Runtime for Docker](https://github.com/NVIDIA/nvidia-docker) procedure.
 
 Install nvidia-docker2:
 
@@ -369,7 +369,7 @@ docker run --rm nvidia/cuda:10.1-base nvidia-smi
 
 ###### STEP 3 - Install NVIDIA device plugin for Kubernetes
 
-[NVIDIA Device Plugin for Kubernetes](https://github.com/nvidia/k8s-device-plugin)
+We use the [NVIDIA Device Plugin for Kubernetes](https://github.com/nvidia/k8s-device-plugin) procedure.
 
 Install the device plugin DaemonSet using the following command:
 
