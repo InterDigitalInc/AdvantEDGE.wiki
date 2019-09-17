@@ -84,7 +84,7 @@ So just open an issue in the repo to provide user feedback, report software bugs
 
 ## Licensing
 
-Currently licensed under the [Apache 2.0 License](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/LICENSE.md)
+Currently licensed under the [Apache 2.0 License](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/LICENSE)
 
 ## How to Contribute
 
