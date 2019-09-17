@@ -76,16 +76,6 @@ Before getting started we recommend familiarity with key [AdvantEDGE platform co
 
 The AdvantEDGE platform test procedures are described [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/test-advantedge)
 
-## Upstream communication
-
-We use GitHub issues.
-
-So just open an issue in the repo to provide user feedback, report software bugs or request enhancements.
-
-## Licensing
-
-Currently licensed under the [Apache 2.0 License](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/LICENSE)
-
 ## How to Contribute
 
 We welcome feedback and improvement suggestions. Please open a Git issue in the repo to report bugs or request enhancements.
@@ -95,3 +85,8 @@ At this time, we are not ready to accept pull requests. However, we plan to do s
 In the meantime, if you have interest in becoming an AdvantEDGE contributor, we would like to hear from you.
 
 We can be reached at <AdvantEDGE@InterDigital.com>
+
+## Licensing
+
+Currently licensed under the [Apache 2.0 License](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/LICENSE)
+
