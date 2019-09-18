@@ -35,8 +35,7 @@ sudo tar -C /usr/local -xzf go$VERSION.$OS-$ARCH.tar.gz
 ###### STEP 3 - Create Go working directory
 
 ```
-mkdir ~/gocode
-mkdir ~/gocode/bin
+mkdir -p ~/gocode/bin
 ```
 
 ###### STEP 4 - Update PATH in profile
