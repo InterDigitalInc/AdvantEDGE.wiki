@@ -12,8 +12,6 @@ It is composed of a collection of micro-services that interact together to allow
 
 AdvantEDGE micro-services are packaged in Docker containers which are designed to operate in a Kubernetes environment.
 
-> _AdvantEDGE currently only supports single node K8s host deployment_
-
 Containers belong to one of 3 groups
 
 Groups | Description
