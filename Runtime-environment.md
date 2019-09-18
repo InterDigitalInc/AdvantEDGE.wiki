@@ -65,7 +65,7 @@ How we do it:
 ###### STEP 1 - Verify pre-requisites [(here)](https://kubernetes.io/docs/setup/independent/install-kubeadm/#before-you-begin)
 
 ```
-# Then disable swap
+# Disable swap
 sudo swapoff -a
 sudo sed -i '/ swap / s/^/#/' /etc/fstab
 ```
