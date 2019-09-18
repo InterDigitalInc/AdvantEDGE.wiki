@@ -291,9 +291,6 @@ sudo apt-get install nvidia-415
 Verify driver installation:
 
 ```
-# Install OpenGL utilities
-sudo apt-get install mesa-utils
-
 # Get driver information
 nvidia-smi
 
