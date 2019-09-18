@@ -71,8 +71,8 @@ With regards to the AdvantEDGE model, a network mobility event represents a Phys
 Mobility events are sent via the AdvantEDGE REST API and can be manually triggered from the AdvantEDGE frontend or alternatively trigerred by an experimenter's specific application.
 
 ## External Node Support
-AdvantEDGE supports experimenting with applications and services that run external to the platform.
+AdvantEDGE supports experimenting with applications and services that run on nodes external to the platform.
 
-One of the complexities of supporting external applications and services is applying network characteristics to the traffic flows as if they were running on the simulation platform.
+One of the complexities of supporting external nodes is applying network characteristics to the traffic flows as if they were running on the simulation platform.
 
 To enable this use case, AdvantEDGE creates a K8s pod that runs on the platform for **each** external node. External applications accessing internal services (edge/fog/distant cloud), or internal applications accessing external services must do so by routing traffic flows through their respective shadowing pod. This makes it possible for AdvantEDGE to track an external node location through the network and to apply the required network characteristics to that node.
