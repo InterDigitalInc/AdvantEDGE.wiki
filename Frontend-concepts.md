@@ -26,7 +26,7 @@ The application state has the following structure:
     ui: {
         page: ...,
         eventCreationMode: true | false,
-        currentEventType: UE_MOBILITY_EVENT | NETWORK_CHARACTERISICS_EVENT,
+        currentEventType: MOBILITY_EVENT | NETWORK_CHARACTERISICS_EVENT,
         devMode: true | false,
         automaticRefresh: true | false,
         refreshInterval: <in ms>,
