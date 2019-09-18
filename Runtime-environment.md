@@ -101,7 +101,7 @@ sudo reboot
 If upgrading from an older version, start by uninstalling it:
 
 ```
-kubeadm reset
+sudo kubeadm reset
 
 sudo apt-get purge kubeadm kubectl kubelet kubernetes-cni kube*
 sudo apt-get autoremove  
