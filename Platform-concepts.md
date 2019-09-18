@@ -1,11 +1,11 @@
-- [Micro-service architecture](#micro-service-architecture)
-- [Macro-network model](#macro-network-model)
-- [Network characteristics](#network-characteristics)
-- [Network mobility](#network-mobility)
-- [External UE support](#external-ue-support)
+- [Micro-service Architecture](#micro-service-architecture)
+- [Macro-network Model](#macro-network-model)
+- [Network Characteristics](#network-characteristics)
+- [Network Mobility](#network-mobility)
+- [External Node Support](#external-node-support)
 - [Frontend](https://github.com/InterDigitalInc/AdvantEDGE/wiki/frontend-concepts)
 
-## Micro-service architecture
+## Micro-service Architecture
 AdvantEDGE is a controller software that facillitates deployment of edge applications in a simulated network environment.
 
 It is composed of a collection of micro-services that interact together to allow deployment and testing of edge scenarios.
@@ -40,7 +40,7 @@ _Helm CLI + Tiller_ | dep.| Deploy K8s containers
 _Redis_ | dep. | Store internal runtime data
 _Elastic Stack_ | dep. | Monitoring pipeline
 
-## Macro-network model
+## Macro-network Model
 AdvantEDGE uses the following model to define a scenario.
 ![macro-network model](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/images/model.png)
 
@@ -70,7 +70,7 @@ With regards to the AdvantEDGE model, a network mobility event represents a Phys
 
 Mobility events are sent via the AdvantEDGE REST API and can be manually triggered from the AdvantEDGE frontend or alternatively trigerred by an experimenter's specific application.
 
-## External Applications & Services
+## External Node Support
 AdvantEDGE supports experimenting with applications and services that run external to the platform.
 
 One of the complexities of supporting external applications and services is applying network characteristics to the traffic flows as if they were running on the simulation platform.
