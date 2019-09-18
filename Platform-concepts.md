@@ -3,7 +3,7 @@
 - [Network characteristics](#network-characteristics)
 - [Network mobility](#network-mobility)
 - [External UE support](#external-ue-support)
-- [Frontend](./concepts/frontend.md)
+- [Frontend](./concepts/frontend-concepts.md)
 
 ## Micro-service architecture
 AdvantEDGE is a controller software that facillitates deployment of edge applications in a simulated network environment.
