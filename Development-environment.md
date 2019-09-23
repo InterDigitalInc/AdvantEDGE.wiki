@@ -16,7 +16,7 @@ We use the official [Go Programming Language install procedure](https://golang.o
 
 Versions we use:
 
-- 1.12.1, 1.12.4
+- 1.12, 1.13
 
 >**IMPORTANT NOTE**<br>
 Minumum required version 1.12 to support Go modules<br>
