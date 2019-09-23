@@ -22,6 +22,7 @@ _Scenario_ | containers implementing an edge application use case
 
 
 High-level overview of AdvantEDGE micro-service architecture
+
 ![micro-service arch.](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/architecture.png)
 
 AdvantEDGE components have the following roles:
@@ -45,6 +46,7 @@ _Docker Registry_ | dep. | Cluster-level docker image registry
 
 ## Macro-network Model
 AdvantEDGE uses the following model to define a scenario.
+
 ![macro-network model](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/model.png)
 
 Layer | Description
