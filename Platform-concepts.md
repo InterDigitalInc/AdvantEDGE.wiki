@@ -20,10 +20,9 @@ _Core_   | micro-services implementing the AdvantEDGE controller functionality
 _Dependency_ | 3rd party micro-services upon which the Core micro-services depends
 _Scenario_ | containers implementing an edge application use case
 
+High-level overview of AdvantEDGE micro-service architecture:
 
-High-level overview of AdvantEDGE micro-service architecture
-
-![micro-service arch.](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/architecture.png)
+[![micro-service arch.](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/architecture.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/architecture.png)
 
 AdvantEDGE components have the following roles:
 
