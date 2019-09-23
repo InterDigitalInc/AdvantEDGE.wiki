@@ -316,30 +316,28 @@ nvidia-smi
 
 ###### STEP 2 - Install NVIDIA Container Runtime
 
+Starting with Docker 19.03, nvidia GPU support is included in the default _runc_ container runtime. However, the NVIDIA device plugin requires the nvidia runtime. We describe how to install it here.
+
 We use the [NVIDIA Container Runtime for Docker](https://github.com/NVIDIA/nvidia-docker) procedure.
 
-Install nvidia-docker2:
+>**IMPORTANT NOTE**<br>
+For older versions of docker you must install the nvidia-docker2 runtime as described [here](https://github.com/NVIDIA/nvidia-docker#upgrading-with-nvidia-docker2-deprecated)
+
+Install container toolkit & runtime:
 
 ```
-# If you have nvidia-docker 1.0 installed: we need to remove it and all existing GPU containers
-docker volume ls -q -f driver=nvidia-docker | xargs -r -I{} -n1 docker ps -q -a -f volume={} | xargs -r docker rm -f
-sudo apt-get purge -y nvidia-docker
-
 # Add the package repositories
-curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | \
-  sudo apt-key add -
 distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
-curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | \
-  sudo tee /etc/apt/sources.list.d/nvidia-docker.list
-sudo apt-get update
+curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add -
+curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
 
-# Install nvidia-docker2 and reload the Docker daemon configuration
-sudo apt-get install -y nvidia-docker2
-sudo pkill -SIGHUP dockerd
+sudo apt-get update && sudo apt-get install -y nvidia-container-toolkit
+sudo systemctl restart docker
 
-# Test nvidia-smi with the latest official CUDA image
-docker run --runtime=nvidia --rm nvidia/cuda:10.1-base nvidia-smi
+# Test nvidia-smi with the latest supported official CUDA image
+docker run --gpus all nvidia/cuda:9.0-base nvidia-smi
 ```
+
 
 Update the default docker runtime by setting the following in `/etc/docker/daemon.json`:
 
