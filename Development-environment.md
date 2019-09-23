@@ -167,7 +167,7 @@ eslint -v
 
 Versions we use:
 
-- 1.16.0
+- 1.18.0
 
 How we do it:
 
@@ -175,7 +175,7 @@ How we do it:
 
 ```
 cd ~
-GO111MODULE=on go get github.com/golangci/golangci-lint/cmd/golangci-lint@v1.16.0
+GO111MODULE=on go get github.com/golangci/golangci-lint/cmd/golangci-lint@v1.18.0
 ```
 
 ###### STEP 2 - Verify install
@@ -184,9 +184,8 @@ GO111MODULE=on go get github.com/golangci/golangci-lint/cmd/golangci-lint@v1.16.
 golangci-lint --version
 
 # Example output:
-#   golangci-lint has version v1.16.0 built from (unknown, mod sum: "h1:PcWAN9JHflZzJQaZVY1JXZE0Tgjq+jO2v4QLqJ/Azvw=") on (unknown)
+# golangci-lint has version v1.18.0 built from (unknown, mod sum: "h1:XmQgfcLofSG/6AsQuQqmLizB+3GggD+o6ObBG9L+VMM=") on (unknown)
 ```
-
 
 ## IDE
 
