@@ -1,3 +1,15 @@
+## Configuration Management
+
+The AdvantEDGE repository follows the [Gitflow Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) branching model for sharing official platform releases and development updates. Key branches are:
+
+- **_master:_** Official platform release branch
+- **_develop:_** Development branch with latest features
+- **_\<feature\>:_** Long-lived collaborative feature branch
+
+>**NOTE:** Feature branches are created when required to support multi-developer features that should not be pushed to the _develop_ branch until complete
+
+Development work is done using the [Forking Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow) model. Developers create forks where development updates are stored. When work is ready to be shared, developers create a PR to the main AdvantEDGE repo development or feature branch.
+
 ## Prerequisites
 
 - Set up [AdvantEDGE Development Environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/development-environment)
