@@ -39,7 +39,7 @@ The MG Manager service REST API endpoints used for multi-edge application instan
 
 The following figure presents the MG creation and application instance registration procedure.
 
-![me-app-deploy.](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/images/edge-app-state-transfer-deployment.png)
+[![me-app-deploy.](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/edge-app-state-transfer-deployment.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/edge-app-state-transfer-deployment.png)
 
 1. On scenario deployment, MG Manager service creates the Mobility Group(s)
 2. Ctrl Engine (via the Virt Engine) deploys the multi-edge application instances
@@ -59,7 +59,7 @@ The AdvantEDGE Controller REST API endpoint used for injecting UE Mobility event
 
 The following figure presents the UE State Transfer procedure.
 
-![me-app-runtime.](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/images/edge-app-state-transfer-runtime.png)
+[![me-app-runtime.](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/edge-app-state-transfer-runtime.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/edge-app-state-transfer-runtime.png)
 
 1. At connection time, UE traffic is routed to the closest multi-edge app instance (multi-edge-app1)
 2. A UE Mobility event is sent to the MEEP Ctrl Engine to simulate a change of POA
