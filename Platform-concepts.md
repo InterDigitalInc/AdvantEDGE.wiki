@@ -6,7 +6,7 @@
 - [Frontend](https://github.com/InterDigitalInc/AdvantEDGE/wiki/frontend-concepts)
 
 ## Micro-service Architecture
-AdvantEDGE is a controller software that facillitates deployment of edge applications in a simulated network environment.
+AdvantEDGE is a controller software that facilitates deployment of edge applications in a simulated network environment.
 
 It is composed of a collection of micro-services that interact together to allow deployment and testing of edge scenarios.
 
@@ -22,7 +22,7 @@ _Scenario_ | containers implementing an edge application use case
 
 
 High-level overview of AdvantEDGE micro-service architecture
-![micro-service arch.](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/images/architecture.png)
+![micro-service arch.](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/architecture.png)
 
 AdvantEDGE components have the following roles:
 
@@ -30,19 +30,22 @@ Component |Type| Role
 ---------|------------|------------
 _Controller Engine_ |core| Orchestrate interactions between the user (GUI) and other micro-services
 _Virtualization Engine_ |core| Deploy/Delete scenario containers
-_Scenario Initializer_ |core| Dynamically modify scenario containers at deployment time
+_Scenario Webhook_ |core| Dynamically modify scenario containers at deployment time
 _Monitoring Engine_ |core| Monitor the state of core and scenario containers
 _Traffic Controller Engine_ |core| Orchestrate application of network characteristics to the scenario containers
 _Traffic Controller Sidecar_ |core| Apply location specific network characteristics to a scenario container. Sidecar is dynamically injected into scenario pods at deployment time
 _Mobility Group Manager_ |core| Orchestrate edge application state relocation
+_Metrics Engine_ |core| Provide an interface to retrieve stored metrics
+_Location Service_ |core| Provide an ETSI-MEC compliant location service API
 _Couchdb_ |dep.| Store user scenarios
 _Helm CLI + Tiller_ | dep.| Deploy K8s containers
 _Redis_ | dep. | Store internal runtime data
 _Elastic Stack_ | dep. | Monitoring pipeline
+_Docker Registry_ | dep. | Cluster-level docker image registry
 
 ## Macro-network Model
 AdvantEDGE uses the following model to define a scenario.
-![macro-network model](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/images/model.png)
+![macro-network model](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/model.png)
 
 Layer | Description
 ---------|------------
