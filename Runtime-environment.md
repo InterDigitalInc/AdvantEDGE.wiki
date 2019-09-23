@@ -316,14 +316,14 @@ nvidia-smi
 
 ###### STEP 2 - Install NVIDIA Container Runtime
 
-Starting with Docker 19.03, nvidia GPU support is included in the default _runc_ container runtime. However, the NVIDIA device plugin requires the nvidia runtime. We describe how to install it here.
+Starting with Docker 19.03, NVIDIA GPU support is included in the default _runc_ container runtime. However, the NVIDIA device plugin requires the NVIDIA container runtime. We describe how to install it here.
 
 We use the [NVIDIA Container Runtime for Docker](https://github.com/NVIDIA/nvidia-docker) procedure.
 
 >**IMPORTANT NOTE**<br>
 For older versions of docker you must install the nvidia-docker2 runtime as described [here](https://github.com/NVIDIA/nvidia-docker#upgrading-with-nvidia-docker2-deprecated)
 
-Install container toolkit & runtime:
+Install container-toolkit & nvidia-runtime, and verify _runc_ runtime GPU support:
 
 ```
 # Add the package repositories
@@ -331,35 +331,41 @@ distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
 curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add -
 curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
 
-sudo apt-get update && sudo apt-get install -y nvidia-container-toolkit
+sudo apt-get update && sudo apt-get install -y nvidia-container-toolkit nvidia-container-runtime
 sudo systemctl restart docker
 
 # Test nvidia-smi with the latest supported official CUDA image
 docker run --gpus all nvidia/cuda:9.0-base nvidia-smi
 ```
 
-
 Update the default docker runtime by setting the following in `/etc/docker/daemon.json`:
 
 ```
 {
-    "default-runtime": "nvidia",
-    "runtimes": {
-        "nvidia": {
-            "path": "/usr/bin/nvidia-container-runtime",
-            "runtimeArgs": []
-        }
+  "default-runtime": "nvidia",
+  "runtimes": {
+    "nvidia": {
+      "path": "/usr/bin/nvidia-container-runtime",
+      "runtimeArgs": [
+      ]
     }
+  },
+  "exec-opts": ["native.cgroupdriver=systemd"],
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "100m"
+  },
+  "storage-driver": "overlay2"
 }
 ```
 
-Restart the docker daemon to apply changes:
+Restart the docker daemon & verify _nvidia_ runtime GPU support:
 
 ```
 sudo systemctl restart docker
 
-# Test nvidia-smi with the latest official CUDA image
-docker run --rm nvidia/cuda:10.1-base nvidia-smi
+# Test nvidia-smi with the latest supported official CUDA image
+docker run --rm nvidia/cuda:9.0-base nvidia-smi
 ```
 
 ###### STEP 3 - Install NVIDIA device plugin for Kubernetes
