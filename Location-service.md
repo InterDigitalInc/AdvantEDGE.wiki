@@ -251,5 +251,5 @@ Link | | optional, link to other resource it has a relationship with
 
 ## Sequence diagrams
 
-![master](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/flow-mob-event.png)
+[![master](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/flow-mob-event.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/flow-mob-event.png)
 
