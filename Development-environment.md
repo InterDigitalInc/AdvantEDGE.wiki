@@ -72,8 +72,8 @@ NVM is the _Node Version Manager (NVM)_ tool used to install Node.js. It allows 
 Versions we use:
 
 - NVM: 0.34.0
-- Node.js: 8.11.1, 10.15.3
-- npm: 6.8.0, 6.9.0
+- Node.js: 8.11.1, 10.15.3, 10.16.3
+- npm: 6.8.0, 6.9.0, 6.11.3
 
 How we do it:
 
