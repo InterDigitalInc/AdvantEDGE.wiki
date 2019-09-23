@@ -46,7 +46,7 @@ _Docker Registry_ | dep. | Cluster-level docker image registry
 ## Macro-network Model
 AdvantEDGE uses the following model to define a scenario.
 
-![macro-network model](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/model.png)
+[![macro-network model](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/model.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/model.png)
 
 Layer | Description
 ---------|------------
