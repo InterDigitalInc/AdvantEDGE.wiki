@@ -56,9 +56,7 @@ Versions we use:
 - 1.13, 1.14, 1.15
 
 >**IMPORTANT NOTE**<br>
-K8s deployment has a dependency on the node's IP address.<br>
-From our experience, it is **strongly recommended** to ensure that your platfrom always gets the same IP address for the main interface when it reboots. It also makes usage of the platform easier since it will reside at a well-known IP on your network.<br>
-Depending on your network setup, this can be achieved either by setting a static IP address on the host or configuring the DHCP server to always give the same IP address to your platform.<br>
+Helm installation on K8s version 1.16 currently has a known issue. The latest supported version in AdvantEDGE is 1.15.4.
 
 >**IMPORTANT NOTE**<br>
 K8s deployment has a dependency on the node's IP address.<br>
