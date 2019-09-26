@@ -56,7 +56,8 @@ Versions we use:
 - 1.13, 1.14, 1.15
 
 >**IMPORTANT NOTE**<br>
-Helm installation on K8s version 1.16 currently has a known issue. The latest supported version in AdvantEDGE is 1.15.4.
+Helm installation on K8s version 1.16 has a known issue (see [#22](https://github.com/InterDigitalInc/AdvantEDGE/issues/22)).<br>
+The latest supported version in AdvantEDGE is therefore 1.15.
 
 >**IMPORTANT NOTE**<br>
 K8s deployment has a dependency on the node's IP address.<br>
@@ -124,7 +125,7 @@ sudo sh -c 'cat <<EOF >/etc/apt/sources.list.d/kubernetes.list
 deb https://apt.kubernetes.io/ kubernetes-xenial main
 EOF'
 
-# 
+# Install latest supported k8s version
 sudo apt-get update
 sudo apt-get install -y kubelet=1.15.4-00 kubeadm=1.15.4-00 kubectl=1.15.4-00 kubernetes-cni
 
