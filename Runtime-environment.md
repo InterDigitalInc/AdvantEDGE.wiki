@@ -60,6 +60,11 @@ K8s deployment has a dependency on the node's IP address.<br>
 From our experience, it is **strongly recommended** to ensure that your platfrom always gets the same IP address for the main interface when it reboots. It also makes usage of the platform easier since it will reside at a well-known IP on your network.<br>
 Depending on your network setup, this can be achieved either by setting a static IP address on the host or configuring the DHCP server to always give the same IP address to your platform.<br>
 
+>**IMPORTANT NOTE**<br>
+K8s deployment has a dependency on the node's IP address.<br>
+From our experience, it is **strongly recommended** to ensure that your platfrom always gets the same IP address for the main interface when it reboots. It also makes usage of the platform easier since it will reside at a well-known IP on your network.<br>
+Depending on your network setup, this can be achieved either by setting a static IP address on the host or configuring the DHCP server to always give the same IP address to your platform.<br>
+
 How we do it:
 
 ###### STEP 1 - Verify pre-requisites [(here)](https://kubernetes.io/docs/setup/independent/install-kubeadm/#before-you-begin)
@@ -110,7 +115,7 @@ sudo rm -rf ~/.kube
 sudo reboot
 ```
 
-To install the latest version:
+To install the latest supported version:
 
 ```
 sudo apt-get update && sudo apt-get install -y apt-transport-https curl
@@ -121,8 +126,9 @@ sudo sh -c 'cat <<EOF >/etc/apt/sources.list.d/kubernetes.list
 deb https://apt.kubernetes.io/ kubernetes-xenial main
 EOF'
 
+# 
 sudo apt-get update
-sudo apt-get install -y kubelet kubeadm kubectl kubernetes-cni
+sudo apt-get install -y kubelet=1.15.4-00 kubeadm=1.15.4-00 kubectl=1.15.4-00 kubernetes-cni
 
 # Lock current version
 sudo apt-mark hold kubelet kubeadm kubectl
