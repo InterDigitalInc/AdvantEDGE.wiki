@@ -127,7 +127,7 @@ EOF'
 
 # Install latest supported k8s version
 sudo apt-get update
-sudo apt-get install -y kubelet=1.15.4-00 kubeadm=1.15.4-00 kubectl=1.15.4-00 kubernetes-cni
+sudo apt-get install -y kubelet=1.15.4-00 kubeadm=1.15.4-00 kubectl=1.15.4-00 kubernetes-cni=0.7.5-00
 
 # Lock current version
 sudo apt-mark hold kubelet kubeadm kubectl
