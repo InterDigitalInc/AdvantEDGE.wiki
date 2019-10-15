@@ -16,6 +16,7 @@
 ### [Edge app. types](https://github.com/InterDigitalInc/AdvantEDGE/wiki/edge-app-types)
 ### [State transfer](https://github.com/InterDigitalInc/AdvantEDGE/wiki/state-transfer)
 ### [Location Service](https://github.com/InterDigitalInc/AdvantEDGE/wiki/location-service)
+### [Pod Placement](https://github.com/InterDigitalInc/AdvantEDGE/wiki/pod-placement)
 # Modify
 ### [Build AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-advantedge)
 ### [Test AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/test-advantedge)
