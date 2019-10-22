@@ -19,7 +19,7 @@ Versions we use:
 - 1.12, 1.13
 
 >**IMPORTANT NOTE**<br>
-Minumum required version 1.12 to support Go modules<br>
+Minimum required version 1.12 to support Go modules<br>
 
 How we do it:
 
@@ -99,10 +99,14 @@ source ~/.profile
 
 ###### STEP 4 - Install Node.js (latest LTS version)
 
+>**IMPORTANT NOTE**<br>
+Latest LTS version 12+ causes demo1 build failures (see issue [here](https://github.com/InterDigitalInc/AdvantEDGE/issues/32))<br>
+Workaround is to install previous LTS version 10 until issue is fixed
+
 ```
 # Retrieve & install latest LTS Node.js versions
 nvm ls-remote | grep "Latest LTS"
-nvm install 10.15.3
+nvm install 10.16.3
 ```
 
 ###### STEP 5 - Update NPM version bundled with Node.js
