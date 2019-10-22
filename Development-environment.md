@@ -122,7 +122,7 @@ node -v
 npm -v
 
 # Example output:
-#   v10.15.3
+#   v10.16.3
 #   6.9.0
 ```
 
