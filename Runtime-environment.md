@@ -196,9 +196,10 @@ echo "source <(kubectl completion bash)" >> ~/.bashrc
 Each node (master & worker) must be able to access the docker registry where container images are stored. By default, we install and use a private cluster registry. To enable access to the registry, run the following commands on each node:
 
 ```
-# Add docker registry to known hosts (not required if using public registry)
+# Add the internal docker registry to the host file
 # Add the following line to /etc/hosts
 # <Master Node IP>   meep-docker-registry
+#   example: 192.168.1.1 meep-docker-registry
 sudo vi /etc/hosts
 
 # Add K8s CA to list of trusted CAs
