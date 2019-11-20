@@ -2,6 +2,7 @@
 # Concepts
 ### [Platform](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
 ### [Frontend](https://github.com/InterDigitalInc/AdvantEDGE/wiki/frontend-concepts)
+### [API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-doc)
 # Setup
 ### [Runtime environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
 ### [Dev. environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/development-environment)
