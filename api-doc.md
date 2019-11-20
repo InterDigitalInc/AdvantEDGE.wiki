@@ -13,14 +13,14 @@ This section describes how to learn, integrate and use the various AdvantEDGE's 
 
 - [APIs Overview](#platform-api-overview) - High level description
 - [Working with APIs](#working-with-apis) - Finding/Viewing/Experimenting/Interfacing<br>
-  Micro-Service APIs
-  - [Controller API](api-controller.md)
-  - [Location API](api-location.md)
-  - [Application State Transfer API](api-application-state-transfer.md)
-  - [Metrics API](api-metrics.md)
-  Notification APIs
-  - [Application State Transfer Notification API](api-notif-application-state-transfer.md)
-  - [Location Notification API](api-notif-location.md)
+  - Micro-Service APIs
+    - [Controller API](api-controller.md)
+    - [Location API](api-location.md)
+    - [Application State Transfer API](api-application-state-transfer.md)
+    - [Metrics API](api-metrics.md)
+  - Notification APIs
+    - [Application State Transfer Notification API](api-notif-application-state-transfer.md)
+    - [Location Notification API](api-notif-location.md)
 
 ## APIs Overview
 AdvantEDGE is a RESTful system and as such it exposes various REST-compliant APIs. These allow external users to interact with the platform.
