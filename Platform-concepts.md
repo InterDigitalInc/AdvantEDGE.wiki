@@ -1,5 +1,5 @@
 - [Micro-service Architecture](#micro-service-architecture)
-- [Macro-network Model](#macro-network-model)
+- [Network Model](#network-model)
 - [Network Characteristics](#network-characteristics)
 - [Network Mobility](#network-mobility)
 - [External Node Support](#external-node-support)
@@ -43,14 +43,14 @@ _Redis_ | dep. | Store internal runtime data
 _Elastic Stack_ | dep. | Monitoring pipeline
 _Docker Registry_ | dep. | Cluster-level docker image registry
 
-## Macro-network Model
+## Network Model
 AdvantEDGE uses the following model to define a scenario.
 
-[![macro-network model](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/model.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/model.png)
+[![network model](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/model.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/model.png)
 
 Layer | Description
 ---------|------------
-_Scenario_ | Scenario is the top level component of the Macro-network model<br><br> <li>AdvantEDGE users creates scenarios <li>AdvantEDGE can store multiple scenarios <li>Each scenario is uniquely named <li> One scenario is deployed at a time (e.g. the "active" scenario)
+_Scenario_ | Scenario is the top level component of the network model<br><br> <li>AdvantEDGE users creates scenarios <li>AdvantEDGE can store multiple scenarios <li>Each scenario is uniquely named <li> One scenario is deployed at a time (e.g. the "active" scenario)
 _Logical Domain_ | Defines the number and types of domainsof within a scenario<br><br> <li>Internet/Distant cloud is the default domain <li> Each MNO represents a domain <li>Scenario layer defines Inter-Domain network characteristics for traffic crossing between domains
 _Logical Zone_ | A domain can be decomposed in different zones<br><br> <li>Zones allow to group multiple Network locations together <li>Logical Domain layer defines Inter-Zone network characteristics for traffic crossing between zones
 _Network Location_ | Defines locations within a zone where nodes attach to the network<br><br> <li>Also referred to as a Point of Attachment (PoA) <li>PoA may connect Fixed or Mobile terminals (e.g. edge/fog/cloud nodes, int./ext. UEs) <li>Logical Zone layer defines Inter-Fog, Inter-Edge & Edge-Fog network characteristics for traffic crossing between these network locations
@@ -58,21 +58,44 @@ _Physical Location_ | Defines the physical location of a device; each device in 
 _Process_ | The "leaf" of the model tree; process represents an application executing at a specific Physical Location<br><br> <li>Each process is realized by deploying a container in K8s <li>Process are impacted by network characteristics as described [here](#network-characteristics) <li>External UEs have their process running outside of the AdvantEDGE platform as described [here](#external-ue-support)
 
 ## Network Characteristics
-AdvantEDGE supports the following network characteristics: latency, jitter, throughput and packet loss
+AdvantEDGE supports the following network characteristics: latency, jitter, throughput and packet loss.
+
+With regards to the AdvantEDGE model, network characteristics can be applied on a Scenario (Inter-Domains, including Distant cloud elements which are considered as part of another domain), Domains (Inter-Zones), Zones (Intra-Zones), POAs (Terminal-links), Physical Locations (Distant clouds, Edge nodes, Fog nodes, UEs) and Processes (Applications)
+
+When deployed, a process is created and hosted in a container as part of a pod. A second container is added to the pod that has the mandate to apply the network characteristics that should be applied between two processes (applications) communicating with each other. This second container is referred to as the meep-tc-sidecar. The network characteristics it applies to the pod is based on results computed by the micro-service responsible for computing those results, the meep-tc-engine. The common terminology using "tc" is based on the fact that tc netem is used to apply the network characteristics in each meep-tc-sidecar to affect the pod ingress packets.
+
+The network emulation model implements _path emulation_ and is only concerned with emulating _end-to-end network characteristics_ between processes, using a network hierarchy defined by a scenario. The resulting network characteristics applied between two communicating processes are then the result of calculations based on the scenario topology (see table below for the details). 
+Internally, each possible path between processes is sub-divided in segments onto which network characteristics are applied; finally, using these segments, an end-to-end path calculation is done. For example, in its simplest form, end-to-end segment latencies are added to compute the path latency; at a higher complexity level, available bandwidth requires a calculation that is function of the segments configuration and real-time consumption by other processes sharing the path segments.
+
+Each network characteristic has the same configuration points: Inter-Domain, Inter-Zone, Intra-Zone, Terminal Link, Node and Application.
 
 Characteristic | Description
 ---------|------------
-_Latency_ | Amount of time that a packet takes to traverse a network to its final destination<br><br> <li>Expressed in milliseconds <li>In order to simplify scenario definition, AdvantEDGE uses a latency model; given a scenario with N nodes, a user therefore does not have to specify N x (N-1) latencies <li> Latency model has the following configuration points: Inter-Domain, Inter-Zones, Inter-Edge, Inter-Fog, Edge-Fog and Terminal Link <li>Latency experienced is the sum of latencies between the source and destination nodes <br><br>_NOTE: Latency is applied to **every** packet crossing the network regardless of direction; for example, each packet of the TCP Three-Way Handshake is equally affected when establishing a TCP connection (e.g. a total latency of 10ms betweeen 2 nodes =  30ms TCP session establishment time)_
-_Jitter_ | Variation of the latency parameter<br><br> <li>Expressed as a percentage <li>Each latency in the model has its own jitter value
-_Throughput_ | Maximum amount of data moved between two points in the network<br><br> <li>Expressed in Megabits per seconds (Mbps) <li>Throughput has the same configuration points as Latency <li>Throughput experienced between two nodes equals the minimum throughput observed on the data path  <br><br>_Limitation: Currently, throughput caps the maximum throughput between 2 nodes and does not take into account the data generated by other nodes. For example, an Inter-Zone throughput capped at 1 Mbps may effectively have 2 Mbps of traffic if two different nodes transmits data across zones; each node would be capped at 1Mbps._
-_Packet Loss_ | Packet loss occurs when data packets travelling acrossthe network fail to reach their destination<br><br> <li>Expressed as a percentage <li>Packet Loss has the same configuration points as Latency <li>Packet Loss experienced between two nodes equals the maximum packet loss observed on the data path
+_Latency_ | Amount of time that a packet takes to traverse a network to its final destination<br><br> <li>Expressed in milliseconds <li>Latency experienced is the sum of latencies between the source and destination nodes of all the latencies among the path segments between both<br><br>_NOTE: Latency is applied to **every** packet crossing the network regardless of direction; for example, each packet of the TCP Three-Way Handshake is equally affected when establishing a TCP connection (e.g. a total latency of 10ms betweeen 2 nodes =  30ms TCP session establishment time)_
+_Jitter_ | Variation of the latency parameter<br><br> <li>Expressed in milliseconds <li>Each latency in the model has its own jitter value <li> Jitter experienced is the sum of jitters between the source and destination node of all the jitters among the path segments between both
+_Throughput_ | Maximum amount of data moved between two points in the network<br><br> <li>Expressed in Megabits per seconds (Mbps) <li>Throughput experienced between two processes equals the minimum throughput observed on all the segments that are part of the data path
+_Packet Loss_ | Packet loss occurs when data packets travelling across the network fail to reach their destination<br><br> <li>Expressed as a percentage <li>Packet Loss experienced between two nodes equals the compounded packet loss observed on the various elements of the data path (e.g, 90% packet loss on a terminal link and 90% packet loss on a fog node would result in a packet loss of 99% (90% for the terminal link packet loss + 90% of the 10% packets that passed the terminal link)
+
+### Path example ###
+A path is a collection of segments with each segments having its own network characteristics.<br>
+
+Two processes exchanging data in one direction is called a flow. A flow contains a path. A path is unidirectional.<br>
+
+The following provides a general overview of a path-segments evaluation between processes executing in different physical locations for a given scenario.
+[![path-segments](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/segments.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/segments.png)
 
 ## Network Mobility
-AdvantEDGE implements an API that allows to trigger Network Mobility events.
+AdvantEDGE implements an API that allows to trigger Network Mobility events for some elements of the network.
 
-With regards to the AdvantEDGE model, a network mobility event represents a Physical Location (e.g. a UE terminal) that changes its parent Network Locatioexternaln (e.g. a PoA). When such an event happens, the network characteristics affecting the moved UE are re-calculated by AdvantEDGE.
+With regards to the AdvantEDGE model, a network mobility event represents a Physical Location (e.g. a UE terminal, a fog node or an edge node) that changes its parent Network Location (e.g. a PoA for UE terminals or fog node, or Zone for edge node). When such an event happens, the network characteristics affecting the moved element are re-calculated by AdvantEDGE.
 
-Mobility events are sent via the AdvantEDGE REST API and can be manually triggered from the AdvantEDGE frontend or alternatively trigerred by an experimenter's specific application.
+Mobility events can be triggered via the AdvantEDGE REST API; events can be triggered either manually (via platform frontend) or programmatically by a user specific application.
+
+When an element moves in the network, the child elements follow their parent and network characteristics need to be re-calculated accordingly.
+
+With regards to the AdvantEDGE model, when a Physical Location is moved, its associated Processes (e.g. edge-apps, ue-apps) are also moved and follow the Physical Location to its new parent Network Location.
+
+_Preliminary Process Mobility Feature_ : It is now possible to move a process between two Physical Locations; when triggering such event, the process is currently not re-started and only its network characteristics are updated. In the future, such mobility event will be improved to involve a process re-deployment.
 
 ## External Node Support
 AdvantEDGE supports experimenting with applications and services that run on nodes external to the platform.
@@ -80,3 +103,4 @@ AdvantEDGE supports experimenting with applications and services that run on nod
 One of the complexities of supporting external nodes is applying network characteristics to the traffic flows as if they were running on the simulation platform.
 
 To enable this use case, AdvantEDGE creates a K8s pod that runs on the platform for **each** external node. External applications accessing internal services (edge/fog/distant cloud), or internal applications accessing external services must do so by routing traffic flows through their respective shadowing pod. This makes it possible for AdvantEDGE to track an external node location through the network and to apply the required network characteristics to that node.
+
