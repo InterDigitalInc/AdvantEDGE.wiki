@@ -231,9 +231,9 @@ sudo snap refresh helm --channel=2.16/stable --classic
 ```
 
 >**IMPORTANT NOTE**<br>
-Helm version 3 release is currently not supported by AdvantEDGE.<br>
-The latest supported version in AdvantEDGE is therefore 2.16.0.<br>
-If version 3 is automatically installed by snap, use the above commands to install v2.16.
+Helm v3 release is currently not supported by AdvantEDGE.<br>
+The latest supported version is therefore v2.16. If v3 is automatically<br>
+installed by snap, use the above commands to install v2.16.
 
 ###### STEP 2 - Install Tiller [(details)](https://v2.helm.sh/docs/using_helm/#installing-tiller)
 
