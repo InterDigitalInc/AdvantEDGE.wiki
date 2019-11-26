@@ -231,7 +231,7 @@ sudo snap refresh helm --channel=2.16/stable --classic
 ```
 
 >**IMPORTANT NOTE**<br>
-Helm v3 release is currently not supported by AdvantEDGE.<br>
+Helm v3 release is currently not supported by AdvantEDGE (see issue [#50](https://github.com/InterDigitalInc/AdvantEDGE/issues/50)).<br>
 The latest supported version is therefore v2.16. If v3 is automatically<br>
 installed by snap, use the above commands to install v2.16.
 
