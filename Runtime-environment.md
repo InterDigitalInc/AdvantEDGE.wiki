@@ -213,7 +213,7 @@ sudo systemctl restart docker
 
 ## Helm
 
-We use [this](https://docs.helm.sh/using_helm/#installing-helm) procedure
+We use [this](https://v2.helm.sh/docs/using_helm/#installing-helm) procedure
 
 Versions we use:
 
@@ -221,13 +221,13 @@ Versions we use:
 
 How we do it:
 
-###### STEP 1 - Install Helm [(details)](https://docs.helm.sh/using_helm/#installing-helm)
+###### STEP 1 - Install Helm [(details)](https://v2.helm.sh/docs/using_helm/#installing-helm)
 
 ```
 sudo snap install helm --classic
 ```
 
-###### STEP 2 - Install Tiller [(details)](https://docs.helm.sh/using_helm/#installing-tiller)
+###### STEP 2 - Install Tiller [(details)](https://v2.helm.sh/docs/using_helm/#installing-tiller)
 
 ```
 helm init
