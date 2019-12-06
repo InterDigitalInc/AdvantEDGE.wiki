@@ -14,20 +14,20 @@ This section describes how to learn, integrate and use the various AdvantEDGE's 
 - [APIs Overview](#platform-api-overview) - High level description
 - [Working with APIs](#working-with-apis) - Finding/Viewing/Experimenting/Interfacing<br>
   - Micro-Service APIs:
-    - [Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-controller)
-    - [Location API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-location)
-    - [Application State Transfer API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-application-state-transfer)
-    - [Metrics API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-metrics)
+    - [Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-controller)
+    - [Location API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-location)
+    - [Application State Transfer API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-application-state-transfer)
+    - [Metrics API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-metrics)
   - Notification APIs:
-    - [Application State Transfer Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-notif-application-state-transfer)
-    - [Location Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-notif-location)
+    - [Application State Transfer Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-application-state-transfer)
+    - [Location Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-location)
 
 ## APIs Overview
 AdvantEDGE is a RESTful system and as such it exposes various REST-compliant APIs. These allow external users to interact with the platform.
 
 The APIs are subdivided in two categories: the Controller API and Services APIs
 
-_[Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-controller)_ is the main entry point to the platform, it allows to perform CRUD operations on the scenario store, control the scenario deployment lifecycle, inject events in the active scenario and monitor the platform state.
+_[Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-controller)_ is the main entry point to the platform, it allows to perform CRUD operations on the scenario store, control the scenario deployment lifecycle, inject events in the active scenario and monitor the platform state.
 
 _Services APIs_ are independent built-in services offered by AdvantEDGE. Services can be classified as Edge Services or Platform Services depending wether they are targetted to be used by an edge application or not.
 
@@ -35,9 +35,9 @@ The following services are currently offered:
 
 Service | Description
 ---------|------------
-_[Location](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-location)_   | An Edge Service that allow edge application to learn & be notified of UE location based on ETSI-MEC 013 Location API specification
-_[Application State Transfer](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-application-state-transfer)_ | An Edge Service that facilitates UE state transfer between edge application instances
-_[Metrics](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-metrics)_ | A Platform Service providing access to various run-time platform and scenario  metrics
+_[Location](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-location)_   | An Edge Service that allow edge application to learn & be notified of UE location based on ETSI-MEC 013 Location API specification
+_[Application State Transfer](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-application-state-transfer)_ | An Edge Service that facilitates UE state transfer between edge application instances
+_[Metrics](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-metrics)_ | A Platform Service providing access to various run-time platform and scenario  metrics
 
 ## Working with APIs
 AdvantEDGE follow the [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification) (OAS) standard to define the platform APIs. Our APIs are currently aligned on OAS 2.0 version of the standard (formerly known as Swagger 2.0)
