@@ -1,6 +1,9 @@
+## Hardware Setup
+AdvantEDGE may be installed on a single K8s node or a cluster of K8s nodes. These may be run on bare-metal Linux hosts or within VMs.
+
 ## Hardware Requirements
 
-Typical Recommended System to support a single node K8s installation:
+Minimum recommended System Requirements:
 
 - Ubuntu 16.04 LTS or 18.04 LTS
 - Intel I7-8750H ~4GHz
