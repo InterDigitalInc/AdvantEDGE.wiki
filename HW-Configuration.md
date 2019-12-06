@@ -1,5 +1,5 @@
 ## Hardware Setup
-AdvantEDGE may be installed on a single K8s node or a cluster of K8s nodes. These may be run on bare-metal Linux hosts or within VMs.
+AdvantEDGE may be installed on a single K8s node or a cluster of K8s nodes. These may run on bare-metal Linux hosts or within VMs.
 
 ## Hardware Requirements
 
