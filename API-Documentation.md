@@ -1,4 +1,4 @@
-AdvantEDGE has an integrated frontend GUI (described [here]() & [here]()) that can initially be used to perform most platform operations.
+AdvantEDGE has an integrated frontend GUI (described [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/frontend-concepts) & [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gui-overview)) that can initially be used to perform most platform operations.
 
 Advanced users may however want to integrate their software with some of the AdvantEDGE platform's APIs to experiment with more complex use cases.
 
