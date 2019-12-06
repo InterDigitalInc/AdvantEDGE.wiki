@@ -13,21 +13,21 @@ This section describes how to learn, integrate and use the various AdvantEDGE's 
 
 - [APIs Overview](#platform-api-overview) - High level description
 - [Working with APIs](#working-with-apis) - Finding/Viewing/Experimenting/Interfacing<br>
-  - Micro-Service APIs
-    - [Controller API](api-controller.md)
-    - [Location API](api-location.md)
-    - [Application State Transfer API](api-application-state-transfer.md)
-    - [Metrics API](api-metrics.md)
-  - Notification APIs
-    - [Application State Transfer Notification API](api-notif-application-state-transfer.md)
-    - [Location Notification API](api-notif-location.md)
+  - Micro-Service APIs:
+    - [Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-controller)
+    - [Location API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-location)
+    - [Application State Transfer API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-application-state-transfer)
+    - [Metrics API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-metrics)
+  - Notification APIs:
+    - [Application State Transfer Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-notif-application-state-transfer)
+    - [Location Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-notif-location)
 
 ## APIs Overview
 AdvantEDGE is a RESTful system and as such it exposes various REST-compliant APIs. These allow external users to interact with the platform.
 
 The APIs are subdivided in two categories: the Controller API and Services APIs
 
-_[Controller API](api-controller.md)_ is the main entry point to the platform, it allows to perform CRUD operations on the scenario store, control the scenario deployment lifecycle, inject events in the active scenario and monitor the platform state.
+_[Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-controller)_ is the main entry point to the platform, it allows to perform CRUD operations on the scenario store, control the scenario deployment lifecycle, inject events in the active scenario and monitor the platform state.
 
 _Services APIs_ are independent built-in services offered by AdvantEDGE. Services can be classified as Edge Services or Platform Services depending wether they are targetted to be used by an edge application or not.
 
@@ -35,9 +35,9 @@ The following services are currently offered:
 
 Service | Description
 ---------|------------
-_[Location](api-location.md)_   | An Edge Service that allow edge application to learn & be notified of UE location based on ETSI-MEC 013 Location API specification
-_[Application State Transfer](api-application-state-transfer.md)_ | An Edge Service that facilitates UE state transfer between edge application instances
-_[Metrics](api-metrics.md)_ | A Platform Service providing access to various run-time platform and scenario  metrics
+_[Location](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-location)_   | An Edge Service that allow edge application to learn & be notified of UE location based on ETSI-MEC 013 Location API specification
+_[Application State Transfer](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-application-state-transfer)_ | An Edge Service that facilitates UE state transfer between edge application instances
+_[Metrics](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-metrics)_ | A Platform Service providing access to various run-time platform and scenario  metrics
 
 ## Working with APIs
 AdvantEDGE follow the [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification) (OAS) standard to define the platform APIs. Our APIs are currently aligned on OAS 2.0 version of the standard (formerly known as Swagger 2.0)
@@ -57,14 +57,14 @@ While YAML format is a convenient way to define an API, it is not a user friendl
 For that reason, AdvantEDGE (version 1.3.0+) provides a specification viewer with the AdvantEDGE Controller. Once the AdvantEDGE platform is deployed, simply access the _your-ip-address:30000/api_ endpoint from a browser to access the Swagger UI.
 
 Swagger-UI (shown below) provides a convenient point-and-click interface to view API details (by clicking an operation) and a drop down menu (top right) to select the desired API.
-![swagger-ui](./swagger-ui.png)
+![swagger-ui](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/swagger-ui.png)
 
 ###### Experimenting with API
 There are various ways to experiment with AdvantEDGE APIs.
 
 One convenient way is to do it directly from Swagger-UI.
 As shown below, when you expand an operation to view details, the Swagger-UI offers a _Try It Out_ button (right side) that allows to send the corresponding REST request to the live running system.
-![swagger-try-it-out](./swagger-try-it-out.png)
+![swagger-try-it-out](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/swagger-try-it-out.png)
 
 This is useful to quickly ramp-up on an API functionality.
 
