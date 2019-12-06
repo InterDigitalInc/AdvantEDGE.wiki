@@ -11,7 +11,7 @@ Reasons may vary, but here's a few examples where integration is useful:
 
 This section describes how to learn, integrate and use the various AdvantEDGE's APIs
 
-- [APIs Overview](#platform-api-overview) - High level description
+- [APIs Overview](#apis-overview) - High level description
 - [Working with APIs](#working-with-apis) - Finding/Viewing/Experimenting/Interfacing<br>
   - Micro-Service APIs:
     - [Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-controller)
