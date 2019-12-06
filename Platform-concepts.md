@@ -1,7 +1,7 @@
 - [Micro-service Architecture](#micro-service-architecture)
 - [Network Model](#network-model)
 - [Network Characteristics](#network-characteristics)
-- [Network Mobility](#network-mobility)
+- [Events](#events)
 - [External Node Support](#external-node-support)
 - [Frontend](https://github.com/InterDigitalInc/AdvantEDGE/wiki/frontend-concepts)
 
@@ -55,7 +55,7 @@ _Logical Domain_ | Defines the number and types of domainsof within a scenario<b
 _Logical Zone_ | A domain can be decomposed in different zones<br><br> <li>Zones allow to group multiple Network locations together <li>Logical Domain layer defines Inter-Zone network characteristics for traffic crossing between zones
 _Network Location_ | Defines locations within a zone where nodes attach to the network<br><br> <li>Also referred to as a Point of Attachment (PoA) <li>PoA may connect Fixed or Mobile terminals (e.g. edge/fog/cloud nodes, int./ext. UEs) <li>Logical Zone layer defines Inter-Fog, Inter-Edge & Edge-Fog network characteristics for traffic crossing between these network locations
 _Physical Location_ | Defines the physical location of a device; each device in a system occupies its own unique physical location<br><br> <li>Defines the node type that occupies the physical location <li>Example of node types are edge,fog,cloud,internal UE, external UE <li>Mobile terminals may dynamically be changed of PoA at scenario runtime by sending a Mobility Event <li>Network Location layer defines the terminal link network characteristics
-_Process_ | The "leaf" of the model tree; process represents an application executing at a specific Physical Location<br><br> <li>Each process is realized by deploying a container in K8s <li>Process are impacted by network characteristics as described [here](#network-characteristics) <li>External UEs have their process running outside of the AdvantEDGE platform as described [here](#external-ue-support)
+_Process_ | The "leaf" of the model tree; process represents an application executing at a specific Physical Location<br><br> <li>Each process is realized by deploying a container in K8s <li>Process are impacted by network characteristics as described [here](#network-characteristics) <li>External UEs have their process running outside of the AdvantEDGE platform as described [here](#external-node-support)
 
 ## Network Characteristics
 AdvantEDGE supports the following network characteristics: latency, jitter, throughput and packet loss.
@@ -84,9 +84,11 @@ Two processes exchanging data in one direction is called a flow. A flow contains
 The following provides a general overview of a path-segments evaluation between processes executing in different physical locations for a given scenario.
 [![path-segments](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/segments.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/segments.png)
 
-## Network Mobility
-AdvantEDGE implements an API that allows to trigger Network Mobility events for some elements of the network.
+## Events
 
+AdvantEDGE implements the [Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api/api-controller). This API provides an **event** endpoint to modify the running network model topology and network characteristics. Key events are described below.
+
+### Network Mobility
 With regards to the AdvantEDGE model, a network mobility event represents a Physical Location (e.g. a UE terminal, a fog node or an edge node) that changes its parent Network Location (e.g. a PoA for UE terminals or fog node, or Zone for edge node). When such an event happens, the network characteristics affecting the moved element are re-calculated by AdvantEDGE.
 
 Mobility events can be triggered via the AdvantEDGE REST API; events can be triggered either manually (via platform frontend) or programmatically by a user specific application.
@@ -97,10 +99,12 @@ With regards to the AdvantEDGE model, when a Physical Location is moved, its ass
 
 _Preliminary Process Mobility Feature_ : It is now possible to move a process between two Physical Locations; when triggering such event, the process is currently not re-started and only its network characteristics are updated. In the future, such mobility event will be improved to involve a process re-deployment.
 
+### Network Characteristic Update
+A network characteristic update event is used to apply, at runtime, new network characteristics to the selected network element. All traffic flows passing through or reaching the updated network element must be re-calculated and re-applied.
+
 ## External Node Support
 AdvantEDGE supports experimenting with applications and services that run on nodes external to the platform.
 
 One of the complexities of supporting external nodes is applying network characteristics to the traffic flows as if they were running on the simulation platform.
 
 To enable this use case, AdvantEDGE creates a K8s pod that runs on the platform for **each** external node. External applications accessing internal services (edge/fog/distant cloud), or internal applications accessing external services must do so by routing traffic flows through their respective shadowing pod. This makes it possible for AdvantEDGE to track an external node location through the network and to apply the required network characteristics to that node.
-
