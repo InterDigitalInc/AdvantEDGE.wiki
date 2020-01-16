@@ -206,7 +206,7 @@ We use [this](https://v2.helm.sh/docs/using_helm/#installing-helm) procedure
 
 Versions we use:
 
-- 2.8.2, 2.12.3, 2.13.1, 2.16.0
+- 2.12.3, 2.13.1, 2.16.0
 
 How we do it:
 
