@@ -13,7 +13,7 @@ There are many installation guides out there; we use [this one](https://tutorial
 Versions we use:
 
 - 16.04 LTS and 18.04 LTS
-- Kernel: 4.4, 4.15 and 4.18
+- Kernel: 4.4, 4.15, 4.18 and 5.3
 
 ## Dockers
 
