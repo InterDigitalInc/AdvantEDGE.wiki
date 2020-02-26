@@ -100,7 +100,7 @@ We currently use [Version 2.4.9](https://github.com/swagger-api/swagger-codegen/
 wget http://central.maven.org/maven2/io/swagger/swagger-codegen-cli/2.4.9/swagger-codegen-cli-2.4.9.jar -O swagger-codegen-cli.jar
 ```
 
-Help from the tool can be obtained Variation
+Help from the tool can be obtained via
 ```
 # general help
 java -jar swagger-codegen-cli.jar help

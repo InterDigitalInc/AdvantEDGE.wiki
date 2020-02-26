@@ -25,9 +25,9 @@ To access a single-edge application, the UE application simply needs to send a D
 To access a multi-edge application, the UE application needs to send a DNS request for the *edge-group name* and access the returned address.
 
 ### External UE
-An [external UE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/external-ue) is defined as a UE application running outside of the AdvantEDGE platform.
+An [external UE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/external-nodes) is defined as a UE application running outside of the AdvantEDGE platform.
 
-In the AdvantEDGE environment, an external UE has its own IP address which is unknown to AdvantEDGE. The external UE does not have access to the internal DNS server and must therefore rely on the [port map registry](https://github.com/InterDigitalInc/AdvantEDGE/wiki/external-ue#port-mapping)
+In the AdvantEDGE environment, an external UE has its own IP address which is unknown to AdvantEDGE. The external UE does not have access to the internal DNS server and must therefore rely on the [port map registry](https://github.com/InterDigitalInc/AdvantEDGE/wiki/external-nodes#port-mapping)
 
 To access a single-edge application, the external UE needs to query the port map registry residing at the AdvantEDGE platform IP address and provide in the query the UE name and the *edge application name*. The returned value will include a port number that the UE can then access.
 

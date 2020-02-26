@@ -75,27 +75,23 @@ Alternatively `meepctl deploy core --force` achieves the same result.
 Our favorite command to verify if everything is running
 ```
 kubectl get pods | grep meep
-
-meep-couchdb-couchdb-0                       2/2     Running   0          2m56s
-meep-ctrl-engine-86d9c74c9b-6blbn            1/1     Running   0          23s
-meep-docker-registry-6f845578dd-kmfgm        1/1     Running   0          3m1s
-meep-elasticsearch-client-68dc699587-cplr8   1/1     Running   0          3m1s
-meep-elasticsearch-data-0                    1/1     Running   0          3m1s
-meep-elasticsearch-master-0                  1/1     Running   0          3m1s
-meep-elasticsearch-master-1                  1/1     Running   0          118s
-meep-filebeat-vvgdx                          1/1     Running   0          2m56s
-meep-kibana-7654648664-fsrwz                 1/1     Running   0          2m59s
-meep-kube-state-metrics-bc79c7c87-wjfxb      1/1     Running   0          2m53s
-meep-loc-serv-7cbbf59b55-729rw               1/1     Running   1          21s
-meep-metricbeat-fffd56479-ppw4p              1/1     Running   0          2m52s
-meep-metricbeat-xvhh9                        1/1     Running   0          2m52s
-meep-mg-manager-677c67d8-pr42q               1/1     Running   1          19s
-meep-mon-engine-7c8f877bdd-p2bx4             1/1     Running   1          22s
-meep-redis-master-0                          1/1     Running   0          2m54s
-meep-redis-slave-57779dd978-2g485            1/1     Running   0          2m54s
-meep-tc-engine-587b784fb4-krw8z              1/1     Running   1          20s
-meep-webhook-678db59d7d-jrdg8                1/1     Running   0          17s
+NAME                                       READY   STATUS    RESTARTS   AGE
+meep-couchdb-couchdb-0                     1/1     Running   0          46h
+meep-ctrl-engine-5b498746b6-hd9dq          1/1     Running   0          44h
+meep-docker-registry-6776b4b85d-w7rsn      1/1     Running   0          46h
+meep-grafana-bb7c778c5-j8mgb               1/1     Running   0          46h
+meep-influxdb-0                            1/1     Running   0          46h
+meep-kube-state-metrics-7cddd555b8-jpkm6   1/1     Running   0          46h
+meep-loc-serv-6f98978c6c-q7j2h             1/1     Running   0          44h
+meep-metrics-engine-7cdf9fc6dc-bvw9l       1/1     Running   0          44h
+meep-mg-manager-94fbb8886-gcsqn            1/1     Running   0          44h
+meep-mon-engine-6cfbdcfd54-cvbj7           1/1     Running   0          44h
+meep-redis-master-0                        1/1     Running   0          46h
+meep-redis-slave-746c8776c5-nd2kz          1/1     Running   0          46h
+meep-tc-engine-67cf875f58-2lggl            1/1     Running   0          44h
+meep-webhook-774ddf6c6f-29jfh              1/1     Running   0          44h
 ```
+
 Alternatively, a green indicator on the top right corner of the frontend indicates that all the pods are running.<br>
 If some pods are not, indicator will be red & hovering indicates which pods are missing.
 

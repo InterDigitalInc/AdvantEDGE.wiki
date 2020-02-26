@@ -8,9 +8,9 @@ Going through the deployment/termination steps of that scenario is a good introd
 - [Configure Monitoring](https://github.com/InterDigitalInc/AdvantEDGE/wiki/scenario-monitoring)
 
 ## Using demo scenario
-Prior to using the demo scenario, perform [these three tasks](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/examples/demo1/README.md#using-the-scenario):
+Prior to using the demo scenario, perform [these tasks](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/examples/demo1/README.md#using-the-scenario):
+- Build demo applications (_optionally use pre-built binaries_)
 - Dockerize demo applications
-- Configure demo specific dashboards
 - Start iperf proxy
 
 ## Import Demo1 Scenario in AdvantEDGE
@@ -67,11 +67,13 @@ For an external Demo UE, we will use a browser (can be on a different computer)
 
 - Observe traffic
   - Select _monitor_ from the Drawer
-  - Select the dashboard of the UE you want to monitor from the dropdown
-  - Dashboard show latency experienced between the chosen UE and all the nodes of the scenario
-  - Dashboard show throughput between  between the chosen UE and all the nodes of the scenario
-  - Sending a Network Characteristic event from the _execute_ tab will change the graphs! 
-  
+  - Select Network Metrics Aggregation from the dashboard dropdown menu
+    - Dashboard show latency, uplink/downlink throughput and events experienced between the _src_ process and all other processes of the scenario
+    - Sending a Network Characteristic event from the _execute_ tab will show the event on the graphs and change in metrics can be observed
+  - Select Network Metrics Point-to-Point from the dashboard dropdown menu
+    - Dashboard show latency, uplink/downlink throughput and events experienced between the _src_ process and _dest_ process of the scenario
+    - Sending a Network Characteristic event from the _execute_ tab will show the event on the graphs and change in metrics can be observed
+
 ## Terminate Demo Scenario
 From AdvantEDGE GUI
   - Select _Execute_ from Drawer

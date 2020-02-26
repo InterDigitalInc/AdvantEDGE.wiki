@@ -15,9 +15,9 @@ From AdvantEDGE GUI
 - Select **Configure** from Drawer
 - Click on **New**
 - Name your scenario `my-first-scenario`
-- Hit **Save** & **Continue**
+- Hit **OK** & **Save**
 
-> _You successfully saved your scenario in the document store <br>If yo close the browser now or restart AdvantEDGE, you can retrieve it by using **Open** and select it from the drop-down menu_
+> _You successfully saved your scenario in the document store <br>If you close the browser now or restart AdvantEDGE, you can retrieve it by using **Open** and select it from the drop-down menu_
 
 Changes made to the scenario in the AdvantEDGE GUI are not propagated to the document store until **Save** is pressed. Auto-save is currently not supported.
 
@@ -28,81 +28,85 @@ From AdvantEDGE GUI
 - Add a MNO (Logical Domain)
   - Click **New** under Network elements
   - Add an **OPERATOR** named `operator1` with parent **my-first-scenario**
-  - Click **Submit**
-- Add a Zone (Logical Zone) to operator1
-  - Add a **ZONE** named `zone1` with parent **operator1**
-- Add two PoAs (Network Location) to zone1
-  - Add a **POA** named `poa1` with parent **zone1**
-  - Add a **POA** named `poa2` with parent **zone1**
-- Add an Edge node (Network+Physical Locations) to zone1
-  - Add an **EDGE** named `edge1` with parent **zone1**
-  > _NOTE: Under the hood, since the Edge node is fixed, this will create both the Network & Physical Locations. Mobile Edge nodes are not supported yet._
+  - Click **Apply**
 
-- Add a Fog node (Network/Physical Locations) to poa1
-  - Add a **FOG** named `fog1` with parent **poa1**
-  > _NOTE: Under the hood, since the Fog node is fixed, this will create both the Network & Physical Locations. Mobile Fog nodes are not supported yet._
 
-- Add a cloud domain (Logical Domain)
-  - Add a **DISTANT CLOUD** named `cloud1` with parent **my-first-scenario**
-- Add two UEs (Physical Locations) to poa1
-  - Add a **UE** named `ue1` with parent **poa1**
-  - Add a **UE** named `ue2` with parent **poa1**
+  You just added a Logical Operator to the Scenario.<br>Following the same steps add these elements:
+- Add a **ZONE** named `zone1` to `operator1`
+- Add a **POA** named `poa1` to `zone1`
+- Add a **POA** named `poa2` to `zone1`
+- Add an **EDGE** named `edge1` to `zone1`
+_<br>NOTE: Under the hood this creates both Network & Physical Locations_
+- Add a **FOG** named `fog1` to `poa1`
+  _<br>NOTE: Under the hood this creates both Network & Physical Locations_
+- Add a **DISTANT CLOUD** named `cloud1` to `my-first-scenario`
+- Add a **UE** named `ue1` to `poa1`
+- Add a **UE** named `ue2` to `poa1`
+- Click **Save** & **OK** to push the created scenario to the AdvantEDGE stored
 
-- Click **Save** & **Continue** to push the created scenario to the AdvantEDGE stored
-
-> This last step is important. If you leave now, your scenario data is not saved to the AdvantEDGE store
+**<br>Saving step above is important & mandatory to preserve the scenario changes - closing the browser without saving will cause work to be lost**
 
 ## Add Scenario Processes
-Scenarios must be built in the logical order of the [model](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts#macro-network-model). If a node's parent does not exist you will not be able to create the node.
-
-In this section we will add processes that will run over our infrastructure.
+In this section we will add processes that will run over our emulated infrastructure.
 
 From AdvantEDGE GUI
-- Add a Cloud application (process)
-  - Add a **CLOUD APPLICATION** named `iperf-cloud-server` with parent **cloud1**
+- Add a **CLOUD APPLICATION** named `iperf-cloud-server` to `cloud1`
   - Container image name: `gophernet/iperf-server`
   - Port: `80`
   - Protocol `UDP`
   - Command: `/bin/bash`
-  - Arguments: `-c, export; iperf -s -p $IPERF_CLOUD_SERVER_SERVICE_PORT`
-  > _NOTE: gophernet is the registry and iperf-server the container image name; default registry when none is specified is dockerhub_
+  - Arguments: `-c, iperf -u -s -p $IPERF_CLOUD_SERVER_SERVICE_PORT`
+  > NOTES:<br>
+  gophernet is the registry and iperf-server the container image name; default registry when none is specified is dockerhub<br>
+  Command: starts a bash shell<br>
+  Arguments: -c=tells bash to read command from string, iperf...=starts iperf server in UDP on port 80
 
-- Add a UE Application (process)
-  - Add a **UE APPLICATION** named `iperf-cloud-client' with parent` **ue1**
-  - Container image name: `gophernet/iperf-client`
-  - Port: `80`
-  - Protocol `UDP`
-  - Command: `/bin/bash`
-  - Arguments: `-c, export; iperf -u -c $IPERF_CLOUD_SERVER_SERVICE_HOST -p $IPERF_CLOUD_SERVER_SERVICE_PORT -t 3600 -b 50M;`
 
-  - Add an Edge application (process)
-    - Add a **EDGE APPLICATION** named `iperf-fog-server` with parent **fog1**
+  - Add a **EDGE APPLICATION** named `iperf-fog-server` to `fog1`
     - Container image name: `gophernet/iperf-server`
     - Port: `80`
     - Protocol `UDP`
     - Command: `/bin/bash`
-    - Arguments: `-c, export; iperf -s -p $IPERF_FOG_SERVER_SERVICE_PORT`
+    - Arguments: `-c, iperf -u -s -p $IPERF_FOG_SERVER_SERVICE_PORT`
+    > NOTES:<br>
+    Arguments: iperf...=starts iperf server in UDP on port 80
 
-  - Add a UE Application (process)
-    - Add a **UE APPLICATION** named `iperf-fog-client' with parent` **ue2**
+- Add a **UE APPLICATION** named `iperf-cloud-client` to `ue1`
     - Container image name: `gophernet/iperf-client`
-    - Port: `80`
-    - Protocol `UDP`
     - Command: `/bin/bash`
-    - Arguments: `-c, export; iperf -u -c $IPERF_FOG_SERVER_SERVICE_HOST -p $IPERF_FOG_SERVER_SERVICE_PORT -t 3600 -b 50M;`
+    - Arguments: `-c, iperf -u -c $IPERF_CLOUD_SERVER_SERVICE_HOST -p $IPERF_CLOUD_SERVER_SERVICE_PORT -t 3600 -b 50M;`
+    > NOTES:<br>
+    Arguments: iperf...=starts iperf client in UDP connect to CLOUD server IP on port 80 & do 50Mbps for 3600secs
 
-- Click **Save** & **Continue** to push the created scenario to the AdvantEDGE stored
+We will now add a 2nd UE called `ue2`by cloning `ue1`
+- Clone `ue1` & add to `poa1`
+  - Select `ue1` in the network topology
+  - Click **Clone** in the Element Configuration pane
+  - Select parent `poa1` & rename `ue2`
+  - Select `ue2` application & rename `ue-app2`
+
+- Click **Save** & **OK** to push the created scenario to the AdvantEDGE stored
 
 ## Deploy & Observe
 - Deploy the scenario
 - Select **Monitor** in the Drawer
-- Select **Latency Dashboard**
-- In the dashboard, select **iperf-fog-client**
+- Select **Network Metrics Aggregation** dashboard
+- In the dashboard, select **ue-app1** - observe that:
+  - latency: ~150ms with cloud, ~3ms with fog & ~7ms with UE2
+  - throughput: ~50Mbps UL traffic with cloud
+- In the dashboard, select **iperf-cloud-server** - observe that:
+  - latency: 100-150ms with all other nodes
+  - throughput: ~50Mbps downlink from both UE1 & UE2
 
-  > Latency monitoring dashboard allows to observe latency characteristics between the nodes; it refreshes every 5 seconds and shows the measured latency between the selected node and other nodes from the system  <br>Round-trip latency observed should be around 2ms to Fog Server, 4ms to Cloud Client and 112ms to Cloud Server. Variation in these measurements is caused by the jitter parameter
+> **Network Metrics Aggregation dashboard**<br>
+allows to observe latency characteristics between nodes; it refreshes every second.<br>
+Latencies graph shows measured latency between _src_ node & other nodes from the scenario<br>
+Variation in latency is introduced by the jitter parameter.<br>
+Uplink & Downlink throughput is the measured throughput between the selected node & other nodes from the scenario<br>
+Events show the events injected in the scenario; these appear as vertical lines on the graphs_
 
 - Send a mobility event to move **ue2** to **poa2**
-> Measured latency should become around 10ms to Fog Server, 12ms to Cloud Client and 112ms to cloud Server
+> Event appears on the graphs; selecting UE2 as the source you notice that edge-app & UE1 latency increased
 
 - Terminate the scenario
 

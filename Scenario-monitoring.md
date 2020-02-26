@@ -1,31 +1,31 @@
-AdvantEDGE uses Elastic Stack to provide monitoring capabilities.
-
-Prior to using AdvantEDGE's monitoring feature, it is necessary to configure it.
-The following steps explain how to configure monitoring.
+AdvantEDGE uses InfluxDB and Grafana to provide monitoring capabilities.
 
 ## Pre-requisites
 
 - [Deploy AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deploy-advantedge)
 
-## Elastic Stack
+## InfluxDB
+Influx DB is a time series database; it provides a central aggregation point to store AdvantEDGE metrics.
 
-AdvantEDGE uses [Elastic Stack](https://www.elastic.co/products/) as a monitoring pipeline. It provides centralized logging for AdvantEDGE scenarios and core components. Elastic Stack components run in pods on the platform.
+Out-of-the-box metrics are:
+- Latency
+- UL/DL Throughput
+- UL/DL Packet loss
+- Events
 
-[Kibana](https://www.elastic.co/products/kibana) is the visualization component of Elastic Stack, it runs in a pod on the K8s cluster and provides a frontend of its own.
+InfluxDB runs as a dependency pod in the platform.
+When deploying a scenario, AdvantEDGE creates a database for the scenario and stores aforementioned metrics in it.
+After scenario termination, the stored metrics remain available until the scenario is re-deployed.
+A user willing to preserve metrics must export these in between scenario runs.
 
-To access Kibana frontend, open AdvantEDGE frontend `<your-node-ipaddress>:30000`, then select Monitor from the drawer and click the Kibana button in the monitoring tab.
+InfluxDB is provided as a platform facility; if desired, users can use the InfluxDB database instance to store demo specific metrics & re-use them for graphing.
 
-This will open a new browser tab with the Kibana frontend in it.
+## Grafana
+Grafana is a flexible graphing service that can pull metrics directly from known solution such as InfluxDB.
 
-## Configure Monitoring
+Grafana integrates with AdvantEDGE by providing dashboards that are embedded in AdvantEDGE frontend.
+On platform bring-up, default AdvantEDGE dashboards are imported in the platform.
 
-Prior to using the monitoring pipeline, it is necessary to configure it.
-Configuration is done by issuing the following command:
-
-```
-meepctl config kibana
-```
-
-> **Note:** This command must be run every time the Elastic Stack is reinstalled on the platform
-
-As a result, all Kibana's dashboards and index pattern are set.
+Grafana is provided as a platform facility; if desired, users can use Grafana to create and store demo specific dashboards.
+Grafana provides a frontend that can be accessed from the Montitoring page; using Grafana frontend.
+Demo-specific dashboards can be added to the Monitoring page or the execution page.
