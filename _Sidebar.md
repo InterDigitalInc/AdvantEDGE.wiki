@@ -1,8 +1,11 @@
 ## [Home](https://github.com/InterDigitalInc/AdvantEDGE/wiki)
+## Project
+## [Roadmap](https://github.com/InterDigitalInc/AdvantEDGE/Roadmap)
+## [FAQs](https://github.com/InterDigitalInc/AdvantEDGE/Faq)
 ## Concepts
 #### [Platform](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
-#### [Frontend](https://github.com/InterDigitalInc/AdvantEDGE/wiki/frontend-concepts)
 #### [API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/API-Documentation)
+#### [Frontend](https://github.com/InterDigitalInc/AdvantEDGE/wiki/frontend-concepts)
 ## Services
 #### [Location Service](https://github.com/InterDigitalInc/AdvantEDGE/wiki/location-service)
 #### [App State Transfer](https://github.com/InterDigitalInc/AdvantEDGE/wiki/state-transfer)
