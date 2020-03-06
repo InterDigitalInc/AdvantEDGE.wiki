@@ -17,11 +17,6 @@ meepctl delete dep
 ## Get latest release
 Get the latest release code from the [AdvantEDGE github repo](https://github.com/InterDigitalInc/AdvantEDGE) by pulling the latest updates from the _master_ branch or cloning the latest repo.
 
-## Upgrade meepctl
-Build & deploy the new _meepctl_ tool using [this procedure](https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-advantedge#build--install-meepctl).
-
-> **NOTE:** You may need update the configured git directory in the _meepctl_ tool if the latest release is in a new location.
-
 ## Build AdvantEDGE
 To build a new release, you must do the following:
 - Upgrade _meepctl_ tool
