@@ -1,7 +1,7 @@
 ## [Home](https://github.com/InterDigitalInc/AdvantEDGE/wiki)
 ## Project
-#### [Roadmap](https://github.com/InterDigitalInc/AdvantEDGE/Roadmap)
-#### [FAQs](https://github.com/InterDigitalInc/AdvantEDGE/Faq)
+#### [Roadmap](https://github.com/InterDigitalInc/AdvantEDGE/wiki/roadmap)
+#### [FAQs](https://github.com/InterDigitalInc/AdvantEDGE/wiki/faq)
 ## Concepts
 #### [Platform](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
 #### [API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/API-Documentation)
