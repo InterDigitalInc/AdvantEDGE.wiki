@@ -16,6 +16,7 @@
 #### [Development Env](https://github.com/InterDigitalInc/AdvantEDGE/wiki/development-environment)
 #### [Build](https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-advantedge)
 #### [Deploy](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deploy-advantedge)
+#### [Upgrade](https://github.com/InterDigitalInc/AdvantEDGE/wiki/upgrade-advantedge)
 #### [Test](https://github.com/InterDigitalInc/AdvantEDGE/wiki/test-advantedge)
 ## Use
 #### [GUI](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gui-overview)
