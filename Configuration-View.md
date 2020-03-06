@@ -1,5 +1,5 @@
 
-The Configuration view provides a graphical interface for the AdvantEDGE platform user to perform scenario management operations. You can use this view to create, update &delete scenarios in the platform backend persistent store.
+The Configuration view provides a graphical interface to perform scenario management operations. You can use this view to create, update & delete scenarios in the platform backend persistent store.
 > To learn more about scenarios check out the Network Model section of the [Platform Concepts wiki page](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts#network-model)
 
 The Configuration view is divided into the following sections:
