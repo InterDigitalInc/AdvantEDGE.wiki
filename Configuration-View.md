@@ -21,7 +21,7 @@ Create a new scenario:
   - Opens the Network Element configuration pane
   - Shows the Network Element table with a single _SCENARIO_ element
 
-> **NOTE:** Operation fails silently if a scenario with the same name already exists. In this case you must click on NEW again and enter a unique scenario name.
+> **NOTE:** Operation fails silently if a scenario with the same name already exists. In this case you must click on _NEW_ again and enter a unique scenario name.
 
 > **NOTE:** At this point the scenario exists only in the frontend. Any operations performed on the scenario will be lost if the browser is refreshed. To persist the new scenario you must send it the the backend store using the _SAVE_ button.
 
