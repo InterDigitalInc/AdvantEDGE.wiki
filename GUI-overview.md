@@ -20,7 +20,7 @@ _Execute_ | Scenarios runtime operations (deploy/terminate/events)
 _Monitor_ | Scenario monitoring (visualization dashboards)
 _Settings_ | AdvantEDGE platform settings
 
-For more details on each of the main veiw areas, see the following view-specific pages:
+For more details on each of the main view areas, see the following view-specific pages:
 - [Configuration View](https://github.com/InterDigitalInc/AdvantEDGE/wiki/configuration-view)
 - [Execution View](https://github.com/InterDigitalInc/AdvantEDGE/wiki/execution-view)
 - [Monitoring View](https://github.com/InterDigitalInc/AdvantEDGE/wiki/monitoring-view)
