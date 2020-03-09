@@ -49,13 +49,21 @@ Opens the event configuration bar.
 Opens the dashboard configuration bar.
 
 ## Event Configuration Bar
-This section
+This section provides the following controls for event pane selection and replay file creation:
 
 ### MANUAL
+Opens the Manual event pane for event configuration.
 
 ### AUTO-REPLAY
+Opens the Auto-replay event pane for event configuration.
 
 ### SAVE EVENTS
+Create a new replay file:
+- Opens a dialog prompt for the replay file name & description to be created
+- Sends a replay file generation request to the backend
+  - Backend queries the event database and creates a new replay file with the provided name & description
+
+> **NOTE:** You must click on the _AUTO-REPLAY_ button for the new replay file to be added to the list of available replay files in the frontend.
 
 ### CLOSE
 Closes the event configuration bar.
