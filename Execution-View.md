@@ -1,4 +1,6 @@
-The Execution view provides a graphical interface for the AdvantEDGE platform user to perform scenario runtime operations. It is divided into the following sections:
+The Execution view provides a graphical interface to perform scenario run-time operations. You can use this view to deploy and terminate scenarios in the backend. You can also inject events to change the network topology or link characteristics.
+
+The Execution view is divided into the following sections:
 - [Headline bar](#headline-bar)
 - [Event configuration bar](#event-configuration-bar)
 - [Dashboard configuration bar](#dashboard-configuration-bar)
@@ -12,6 +14,11 @@ This bar is always visible within the Execution view. It provides the following 
 
 ### DEPLOY
 Activate a scenario:
+- Opens a dialog prompt to select a scenario to deploy
+  - Scenario list is retrieve from the backend persistent store
+- Sends the chosen scenario name to the backend for deployment
+  - Opens the Visualization dashboard with the selected views
+  - Shows the Process status table with the scenario pod status
 
 ### SAVE
 Save deployed scenario:
@@ -23,15 +30,23 @@ Save deployed scenario:
 
 ### TERMINATE
 Deactivate a deployed scenario:
+- Opens a dialog prompt to confirm deployed scenario termination
+- Sends the termination request to the backend
+  - Closes the Visualization dashboard
+  - Closes the Process status table only after all scenario pods have terminated
 
 ### REFRESH
 Refresh the frontend state of the deployed scenario:
+- Retrieves the deployed scenario state from the backend
+  - Updates the Visualization dashboard views
+
+> **NOTE:** The Automatic Refresh setting in the [Settings View](https://github.com/InterDigitalInc/AdvantEDGE/wiki/settings-view) can be used to trigger a periodic refresh.
 
 ### EVENT
-Open the event configuration bar:
+Opens the event configuration bar.
 
 ### DASHBOARD
-Open the dashboard configuration bar:
+Opens the dashboard configuration bar.
 
 ## Event Configuration Bar
 
