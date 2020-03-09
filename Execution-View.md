@@ -49,7 +49,7 @@ Opens the event configuration bar.
 Opens the dashboard configuration bar.
 
 ## Event Configuration Bar
-This section provides the following controls for event pane selection and replay file creation:
+This section provides controls for event pane selection and replay file creation. It also displays the status of a running replay file. The following controls are available:
 
 ### MANUAL
 Opens the Manual event pane for event configuration.
@@ -140,6 +140,24 @@ Drop-down menu to select the network element to be updated.
 Number fields to input element network characteristics to be sent in the event. Network characteristics are described in more detail [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts#network-characteristics).
 
 ## Replay Event Pane
+This pane provides the following controls for replay file execution in the backend:
+
+### REPLAY FILE
+Drop-down menu to select the replay file to execute.
+
+> **NOTE:** New replay files created while this pane is open will only be added the the list after the pane is closed and re-opened.
+
+### LOOP
+Checkbox to enable replay file execution looping. If checked, the backend replay manager will run the selected replay file to completion, wait for 5 seconds and then restart the same replay file execution. It continues this loop until stopped.
+
+### PLAY
+Sends a request to the backend replay manager to start the selected replay file execution.
+
+### STOP
+Sends a request to the backend replay manager to stop the selected replay file execution.
+
+### CLOSE
+Closes the auto-replay event pane.
 
 ## Process Status Table
 
