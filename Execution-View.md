@@ -151,7 +151,10 @@ Drop-down menu to select the replay file to execute.
 Checkbox to enable replay file execution looping. If checked, the backend replay manager will run the selected replay file to completion, wait for 5 seconds and then restart the same replay file execution. It continues this loop until stopped.
 
 ### PLAY
-Sends a request to the backend replay manager to start the selected replay file execution.
+Sends a request to the backend replay manager to start the selected replay file execution. While running, the following replay file status information appears in the Event configuration bar:
+- Running replay file name
+- Current event count / Total event count
+- Time to next event / Remaining replay file execution time
 
 ### STOP
 Sends a request to the backend replay manager to stop the selected replay file execution.
