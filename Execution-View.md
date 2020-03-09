@@ -49,12 +49,87 @@ Opens the event configuration bar.
 Opens the dashboard configuration bar.
 
 ## Event Configuration Bar
+This section
+
+### MANUAL
+
+### AUTO-REPLAY
+
+### SAVE EVENTS
+
+### CLOSE
+Closes the event configuration bar.
 
 ## Dashboard Configuration Bar
+This section provides the following configuration controls for the Visualization dashboard:
+
+### VIEW 1 & 2
+Drop-down menus to select the visualizations to display in the Visualization dashboard. You may configure a single view or two views to display side-by-side. You can choose from the following views:
+- Network Topology
+- Network Metrics Point-to-Point
+- Network Metrics Aggregation
+- None
+
+### SOURCE NODE
+Drop-down menu to select the source application node that must be provided to the Visualization dashboard.
+
+### DESTINATION NODE
+Drop-down menu to select the destination application node that must be provided to the Visualization dashboard.
+
+### SHOW APPS
+Checkbox to show or hide applications in the Visualization dashboard views. If checked, the Network Topology view includes edge, UE & cloud application network elements.
+
+### CLOSE
+Closes the dashboard configuration bar.
 
 ## Visualization Dashboard
+This section is only visible when a scenario is deployed. It displays the views selected in the Dashboard configuration bar. Each view is described below:
+
+### Network Topology
+This view provides a visual representation of the network element hierarchy for the deployed scenario. It is updated whenever a scenario is deployed, refreshed or terminated. It shows basic network element information such as type, name & network characteristics directly in the graph.
+
+We use a 3rd party graphing tool called [vis.js](https://visjs.org/) to create a network view of the scenario elements. You can drag and zoom the network view using the provided controls or using your mouse click & scroll buttons.
+
+### Network Metrics Point-to-Point
+This view loads the Network Metrics Point-to-Point Grafana Dashboard in an iframe. This dashboard monitors the deployed scenario and provides some latency and traffic metrics between the configured source and destination nodes. It displays instantaneous measurements for round-trip ping time and UL & DL throughput, as well as a graph of these measurements over the last minute.
+
+> **NOTE:** You must select both a source and destination node in the Dashboard configuration bar to visualize data in this view.
+
+### Network Metrics Aggregation
+This view loads the Network Metrics Aggregation Grafana Dashboard in an iframe. This dashboard monitors the deployed scenario and provides some latency and traffic metrics between the configured source and all other scenario application nodes. It displays graphs for round-trip ping times, UL & DL throughput measurements over the last minute. It also shows a table of events received by the backend.
+
+> **NOTE:** You must select a source node in the Dashboard configuration bar to visualize data in this view.
+
+### None
+Disables the view, giving its frontend real-estate to the other view.
 
 ## Manual Event Pane
+This pane is used to manually configure and send events to the backend in order to dynamically alter the currently deployed scenario. Once fully configured you may send the event using the _SUBMIT_ button or cancel the event using the _CLOSE_ button.
+
+> **NOTE:** There is currently no frontend indication that an event was successfully submitted. Optionally, you can view the events in the Grafana dashboards or in the backend pod logs.
+
+You may configure the following events:
+
+### MOBILITY
+This event moves a chosen network element to a new location in the network topology. The following options must be configured:
+
+#### Target
+Drop-down menu to select the network element to be moved.
+
+#### Destination
+Drop-down menu to select the parent network element where the target element should be moved. This list is filtered to display valid destinations according to the selected target element.
+
+### NETWORK-CHARACTERISTICS-UPDATE
+This event provides network characteristics that must be applied to a specific network element. The following options must be configured:
+
+#### Network Element Type
+Drop-down menu to select the type of network element to be updated.
+
+#### Network Element
+Drop-down menu to select the network element to be updated.
+
+#### Latency / Latency Variation / Packet Loss / Throughput
+Number fields to input element network characteristics to be sent in the event. Network characteristics are described in more detail [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts#network-characteristics).
 
 ## Replay Event Pane
 
