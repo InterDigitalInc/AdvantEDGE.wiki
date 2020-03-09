@@ -163,4 +163,6 @@ Sends a request to the backend replay manager to stop the selected replay file e
 Closes the auto-replay event pane.
 
 ## Process Status Table
+This table is only visible when a scenario is deployed. It provides the execution status for applications in the deployed scenario. It is updated whenever an application pod state changes.
 
+The table also provides details about ingress & egress service mappings for external applications. Ingress & egress service mappings are prepended with 'I:' & 'E:' respectively. More details on external node service mappings are provided in the [External Nodes](https://github.com/InterDigitalInc/AdvantEDGE/wiki/external-nodes) wiki page.
