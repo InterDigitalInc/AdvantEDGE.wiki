@@ -19,8 +19,9 @@ This section describes how to learn, integrate and use the various AdvantEDGE's 
     - [Application State Transfer API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-application-state-transfer)
     - [Metrics API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-metrics)
   - Notification APIs:
-    - [Application State Transfer Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-application-state-transfer)
     - [Location Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-location)
+    - [Application State Transfer Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-application-state-transfer)
+    - [Metrics Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-metrics)
 
 ## APIs Overview
 AdvantEDGE is a RESTful system and as such it exposes various REST-compliant APIs. These allow external users to interact with the platform.
