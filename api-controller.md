@@ -93,7 +93,7 @@ Add a scenario to the platform scenario store
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | name | path | Scenario name | Yes | string |
-| scenario | body | Scenario to add to MEEP store | Yes | [Scenario](#scenario) |
+| scenario | body | Scenario | Yes | [Scenario](#scenario) |
 
 ##### Responses
 
@@ -209,6 +209,7 @@ Deploy a scenario present in the platform scenario store
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | name | path | Scenario name | Yes | string |
+| activationInfo | body | Activation information | No | [ActivationInfo](#activationinfo) |
 
 ##### Responses
 
@@ -268,6 +269,240 @@ Generate events towards the deployed scenario. <p><p>Events: <li>Mobility: move 
 | ---- | ----------- |
 | 200 | OK |
 | 400 | Bad request |
+
+### /replay
+
+#### GET
+##### Summary:
+
+Get all replay file names
+
+##### Description:
+
+Returns a list of all replay files names present in the platform store
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ReplayFileList](#replayfilelist) |
+| 404 | Not found |  |
+
+#### DELETE
+##### Summary:
+
+Delete all replay files
+
+##### Description:
+
+Delete all replay files present in the platform store
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+| 404 | Not found |
+
+### /replaystatus
+
+#### GET
+##### Summary:
+
+Get status of replay manager
+
+##### Description:
+
+Returns status information on the replay manager
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ReplayStatus](#replaystatus) |
+| 404 | Not found |  |
+
+### /replay/{name}
+
+#### GET
+##### Summary:
+
+Get a specific replay file
+
+##### Description:
+
+Get a replay file by name from the platform store
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | Replay file name | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [Replay](#replay) |
+| 404 | Not found |  |
+
+#### DELETE
+##### Summary:
+
+Delete a replay file
+
+##### Description:
+
+Delete a replay file by name from the platform store
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | replay file name | Yes | string |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+| 404 | Not found |
+
+#### POST
+##### Summary:
+
+Add a replay file
+
+##### Description:
+
+Add a replay file to the platform store
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | Replay file name | Yes | string |
+| replay-file | body | Replay-file | Yes | [Replay](#replay) |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+| 404 | Not found |
+
+### /replay/{name}/generate
+
+#### POST
+##### Summary:
+
+Generate a replay file from scenario execution events
+
+##### Description:
+
+Generate a replay file using events from the latest execution of a scenario
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | Replay file name | Yes | string |
+| replayInfo | body | Replay information | Yes | [ReplayInfo](#replayinfo) |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+| 400 | Bad request |
+| 404 | Not found |
+
+### /replay/{name}/play
+
+#### POST
+##### Summary:
+
+Execute a replay file present in the platform store
+
+##### Description:
+
+Execute a replay file present in the platform store
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | Replay file name | Yes | string |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+| 404 | Not found |
+
+### /replay/{name}/loop
+
+#### POST
+##### Summary:
+
+Loop-Execute a replay file present in the platform store
+
+##### Description:
+
+Loop-Execute a replay file present in the platform store
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | Replay file name | Yes | string |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+| 404 | Not found |
+
+### /replay/{name}/stop
+
+#### POST
+##### Summary:
+
+Stop execution of a replay file
+
+##### Description:
+
+Stop execution a replay file
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | Replay file name | Yes | string |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+| 404 | Not found |
 
 ### /states
 
