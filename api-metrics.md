@@ -1,5 +1,5 @@
 # AdvantEDGE Metrics Service REST API
-Metrics Service provides metrics about the active scenario <p>**Micro-service**<br>[meep-metrics-engine](https://github.com/InterDigitalInc/AdvantEDGE/tree/master/go-apps/meep-metrics-engine) <p>**Type & Usage**<br>Platform Service used by control/monitoring software and possibly by edge applications that require metrics <p>**Details**<br>API details available at _your-AdvantEDGE-ip-address:30000/api_ <p>**Default Port**<br>`30005`
+Metrics Service provides metrics about the active scenario <p>**Micro-service**<br>[meep-metrics-engine](https://github.com/InterDigitalInc/AdvantEDGE/tree/master/go-apps/meep-metrics-engine) <p>**Type & Usage**<br>Platform Service used by control/monitoring software and possibly by edge applications that require metrics <p>**Details**<br>API details available at _your-AdvantEDGE-ip-address:30000/api_ <p>**Default Port**<br>`30008`
 
 ## Version: 1.0.0
 
@@ -10,52 +10,198 @@ AdvantEDGE@InterDigital.com
 **License:** [Apache 2.0](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/LICENSE)
 
 [GitHub Wiki](https://github.com/InterDigitalInc/AdvantEDGE/wiki)
-### /metrics
+### /metrics/query/network
 
-#### GET
+#### POST
 ##### Description:
 
-Used to get a list of all metrics for a specific message type, destination pd and source pod combination
+Returns Network metrics according to specificed parameters
 
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| dest | query | Pod where the log message is taken from | No | string |
-| dataType | query | Log Message Type | No | string |
-| src | query | Pod that originated the metrics logged in the message | No | string |
-| starTime | query | Starting timestamp of time range | No | string |
-| stopTime | query | Ending timestamp of time range | No | string |
+| params | body | Query parameters | Yes | [NetworkQueryParams](#networkqueryparams) |
 
 ##### Responses
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Successful response to a query regarding metrics based on search criteria | [LogResponseList](#logresponselist) |
+| 200 | OK | [NetworkMetricList](#networkmetriclist) |
 | 404 | Not found |  |
 | 500 | Internal server error |  |
 
-### Models
+### /metrics/subscriptions/network
 
+#### GET
+##### Description:
 
-#### LogResponse
+Returns all Network subscriptions
 
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| dest | string | Pod where the log message is taken from | Yes |
-| dataType | string | Pod where the log message is taken from | Yes |
-| src | string | Pod that originated the metrics logged in the message | Yes |
-| timestamp | string | System time at which the metric was logged | Yes |
-| data | object |  | No |
+##### Parameters
 
-#### LogResponseList
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
 
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| logResponse | [ [LogResponse](#logresponse) ] |  | No |
+##### Responses
 
-#### Inline_response_200
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [NetworkSubscriptionList](#networksubscriptionlist) |
+| 500 | Internal server error |  |
 
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| logResponseList | [LogResponseList](#logresponselist) |  | No |
+#### POST
+##### Description:
+
+Create a Network subscription
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| params | body | Network subscription parameters | Yes | [NetworkSubscriptionParams](#networksubscriptionparams) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Created | [NetworkSubscription](#networksubscription) |
+| 500 | Internal server error |  |
+
+### /metrics/subscriptions/network/{subscriptionId}
+
+#### GET
+##### Description:
+
+Returns a Network subscription
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| subscriptionId | path | Subscription ID - returned when the subscription was created | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [NetworkSubscription](#networksubscription) |
+| 404 | Not found |  |
+| 500 | Internal server error |  |
+
+#### DELETE
+##### Description:
+
+Returns a Network subscription
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| subscriptionId | path | Subscription ID - returned when the subscription was created | Yes | string |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 204 | deleted |
+| 404 | Not found |
+| 500 | Internal server error |
+
+### /metrics/query/event
+
+#### POST
+##### Description:
+
+Returns Event metrics according to specificed parameters
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| params | body | Query parameters | Yes | [EventQueryParams](#eventqueryparams) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [EventMetricList](#eventmetriclist) |
+| 404 | Not found |  |
+| 500 | Internal server error |  |
+
+### /metrics/subscriptions/event
+
+#### GET
+##### Description:
+
+Returns all Event subscriptions
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [EventSubscriptionList](#eventsubscriptionlist) |
+| 500 | Internal server error |  |
+
+#### POST
+##### Description:
+
+Create an Event subscription
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| params | body | Event subscription parameters | Yes | [EventSubscriptionParams](#eventsubscriptionparams) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Created | [EventSubscription](#eventsubscription) |
+| 500 | Internal server error |  |
+
+### /metrics/subscriptions/event/{subscriptionId}
+
+#### GET
+##### Description:
+
+Returns an Event subscription
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| subscriptionId | path | Subscription ID - returned when the subscription was created | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [EventSubscription](#eventsubscription) |
+| 404 | Not found |  |
+| 500 | Internal server error |  |
+
+#### DELETE
+##### Description:
+
+Returns an Event subscription
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| subscriptionId | path | Subscription ID - returned when the subscription was created | Yes | string |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 204 | deleted |
+| 404 | Not found |
+| 500 | Internal server error |
