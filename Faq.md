@@ -8,7 +8,7 @@
 
 "Egress service" is an AdvantEDGE feature used to include [external edge nodes](https://github.com/InterDigitalInc/AdvantEDGE/wiki/external-nodes) into a scenario. On certain systems, configuring & using an egress service will present unexplained spurious disconnections.
 
-This condition may be related to the segmentation offload that certain netwrok cards may offer. Segmentation offload come in different flavors [Large Send Offload (LSO)](https://en.wikipedia.org/wiki/Large_send_offload), TSO (the TCP flavor) or GSO (generic flavor)
+This condition may be related to the segmentation offload that certain network cards may offer. Segmentation offload come in different flavors [Large Send Offload (LSO)](https://en.wikipedia.org/wiki/Large_send_offload), TSO (the TCP flavor) or GSO (generic flavor)
  
 This problem may be related to specific hardware and/or hardware / driver combination and has been observed on NICs using kernel driver & modules `e1000e` such as the example shown below.
 ```
