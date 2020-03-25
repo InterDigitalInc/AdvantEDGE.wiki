@@ -1,5 +1,5 @@
-- [History](#history)
-- [Network Model](#roadmap)
+- [Project History](#history)
+- [Project Roadmap](#roadmap)
 
 ## Project Progression
 | Timeline | Version | Description |
