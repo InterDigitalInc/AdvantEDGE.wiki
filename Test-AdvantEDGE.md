@@ -4,7 +4,7 @@ The AdvantEDGE platform currently supports end-to-end testing using [Cypress](ht
 - Set up [Run-time Environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
 - Set up [Development Environment](https://github.com/InterDigitalInc/AdvantEDGE/wiki/development-environment)
 
-## Set up testing environment
+## Setup Cypress testing environment
 Before running the tests, do the following:
 
 - [Build AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-advantedge)
@@ -24,7 +24,15 @@ cd ~/AdvantEDGE/test
 npm ci
 ```
 
-## Run tests
+## Run Unit Tests
+```
+cd AdvantEDGE/tests
+./start-ut-env.sh
+./run-ut.sh
+./stop-ut-env.sh
+```
+
+## Run Cypress Tests
 
 Test specification files are located [here](https://github.com/InterDigitalInc/AdvantEDGE/tree/master/test/cypress/integration/tests)
 
