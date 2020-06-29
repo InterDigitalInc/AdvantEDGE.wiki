@@ -3,7 +3,7 @@
 - [Network Characteristics](#network-characteristics)
 - [Events](#events)
 - [External Node Support](#external-node-support)
-- [Frontend](https://github.com/InterDigitalInc/AdvantEDGE/wiki/frontend-concepts)
+- [Geospatial modeling](#geospatial-modeling)
 
 ## Micro-service Architecture
 AdvantEDGE is a controller software that facilitates deployment of edge applications in a simulated network environment.
@@ -12,11 +12,12 @@ It is composed of a collection of micro-services that interact together to allow
 
 AdvantEDGE micro-services are packaged in Docker containers which are designed to operate in a Kubernetes environment.
 
-Containers belong to one of 3 groups
+Containers belong to one of 4 groups
 
 Groups | Description
 ---------|------------
-_Core_   | micro-services implementing the AdvantEDGE controller functionality
+_Core-Platform_ | micro-services implementing the AdvantEDGE controller platform level functionality
+_Core-Sandbox_ | micro-services implementing the AdvantEDGE controller sandbox level functionality
 _Dependency_ | 3rd party micro-services upon which the Core micro-services depends
 _Scenario_ | containers implementing an edge application use case
 
@@ -24,26 +25,27 @@ High-level overview of AdvantEDGE micro-service architecture:
 
 [![micro-service arch.](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/architecture.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/architecture.png)
 
-AdvantEDGE components have the following roles:
+The following subsystems compose the AdvantEDGE Platform:
 
-Component |Type| Role
----------|------------|------------
-_Controller Engine_ |core| Orchestrate interactions between the user (GUI) and other micro-services
-_Virtualization Engine_ |core| Deploy/Delete scenario containers
-_Scenario Webhook_ |core| Dynamically modify scenario containers at deployment time
-_Monitoring Engine_ |core| Monitor the state of core and scenario containers
-_Traffic Controller Engine_ |core| Orchestrate application of network characteristics to the scenario containers
-_Traffic Controller Sidecar_ |core| Apply location specific network characteristics to a scenario container. Sidecar is dynamically injected into scenario pods at deployment time
-_Mobility Group Manager_ |core| Orchestrate edge application state relocation
-_Metrics Engine_ |core| Provide an interface to retrieve stored metrics
-_Location Service_ |core| Provide an ETSI-MEC compliant location service API
-_Couchdb_ |dep.| Store user scenarios
-_Helm CLI + Tiller_ | dep.| Deploy K8s containers
-_Redis_ | dep. | Store internal runtime data
-_Elastic Stack_ | dep. | Monitoring pipeline
-_InfluxDB_ | dep. | Metrics aggregation database (time-series)
-_Grafana_ | dep. | Metrics visualization service
-_Docker Registry_ | dep. | Cluster-level docker image registry
+Component | Role
+---------|------------
+_Platform Subsystem_ | Control interactions between the user (GUI) and other micro-services (scenario storage & sandbox API)
+_Virtualization Subsystem_ | Deploy/Delete sandbox & scenario containers
+_Access/Admission Subsystem_ | L7-HTTP ingress router/docker images storage/K8s admission hooks
+_Monitoring Subsystem_ | Monitor the state of platform & sandbox containers
+_Metrics Subsystem_ | Collect platform wide metrics
+
+The following components compose each AdvantEDGE Sandbox:
+
+Component | Role
+---------|------------
+_Sandbox controller_ | Controls interactions between the user (GUI) and a specific sandbox
+_Traffic Controller Engine_ | Network characteristic controller for a scenario
+_Traffic Controller Sidecar_ | Apply location specific network characteristics to a scenario container. Sidecar is dynamically injected into scenario pods at deployment time
+_Mobility Group Manager_ | Orchestrate edge application state relocation
+_Metrics Engine_ | Provide an interface to retrieve stored metrics
+_Location Service_ | Provide an ETSI-MEC compliant Location service API
+_RNI Service_ | Provide an ETSI-MEC compliant Radio Network Information Service API
 
 ## Network Model
 AdvantEDGE uses the following model to define a scenario.
@@ -73,9 +75,10 @@ Each network characteristic has the same configuration points: Inter-Domain, Int
 
 Characteristic | Description
 ---------|------------
-_Latency_ | Amount of time that a packet takes to traverse a network to its final destination<br><br> <li>Expressed in milliseconds <li>Latency experienced is the sum of latencies between the source and destination nodes of all the latencies among the path segments between both<br><br>_NOTE: Latency is applied to **every** packet crossing the network regardless of direction; for example, each packet of the TCP Three-Way Handshake is equally affected when establishing a TCP connection (e.g. a total latency of 10ms betweeen 2 nodes =  30ms TCP session establishment time)_
+_Latency_ | Amount of time that a packet takes to traverse a network to its final destination<br><br> <li>Expressed in milliseconds <li>Latency experienced is the sum of latencies between the source and destination nodes of all the latencies among the path segments between both<br><br>_NOTE: Latency is applied to **every** packet crossing the network regardless of direction; for example, each packet of the TCP Three-Way Handshake is equally affected when establishing a TCP connection (e.g. a total latency of 10ms between 2 nodes =  30ms TCP session establishment time)_
 _Jitter_ | Variation of the latency parameter<br><br> <li>Expressed in milliseconds <li>Each latency in the model has its own jitter value <li> Jitter experienced is the sum of jitters between the source and destination node of all the jitters among the path segments between both
-_Throughput_ | Maximum amount of data moved between two points in the network<br><br> <li>Expressed in Megabits per seconds (Mbps) <li>Throughput experienced between two processes equals the minimum throughput observed on all the segments that are part of the data path
+_Jitter Distribution_ | Distribution model for jitter: supports normal, pareto, pareto-normal or uniform - note distribution is specified at the scenario level and is the same for all nodes in the scenario.
+_Throughput UL/DL_ | Maximum amount of data moved between two points in the network per direction (UpLink/DownLink) - note: supports asymmetric links<br><br> <li>Expressed in Megabits per seconds (Mbps) <li>Throughput experienced between two processes equals the minimum throughput observed on all the segments that are part of the data path
 _Packet Loss_ | Packet loss occurs when data packets travelling across the network fail to reach their destination<br><br> <li>Expressed as a percentage <li>Packet Loss experienced between two nodes equals the compounded packet loss observed on the various elements of the data path (e.g, 90% packet loss on a terminal link and 90% packet loss on a fog node would result in a packet loss of 99% (90% for the terminal link packet loss + 90% of the 10% packets that passed the terminal link)
 
 ### Path example ###
@@ -109,4 +112,26 @@ AdvantEDGE supports experimenting with applications and services that run on nod
 
 One of the complexities of supporting external nodes is applying network characteristics to the traffic flows as if they were running on the simulation platform.
 
-To enable this use case, AdvantEDGE creates a K8s pod that runs on the platform for **each** external node. External applications accessing internal services (edge/fog/distant cloud), or internal applications accessing external services must do so by routing traffic flows through their respective shadowing pod. This makes it possible for AdvantEDGE to track an external node location through the network and to apply the required network characteristics to that node.
+To enable this use case, AdvantEDGE creates a K8s pod that runs on the platform for **each** external node. External applications accessing internal services (edge/fog/distant cloud), or internal applications accessing external services must do so by routing traffic flows through their respective shadowing pod. This makes it possible for AdvantEDGE to track an external node location through the network and to apply the required network characteristics to that node.<br>
+
+Want to know more on this feature: [External Nodes](https://github.com/InterDigitalInc/AdvantEDGE/wiki/external-nodes)
+
+## Geospatial modeling
+Starting with version 1.5, AdvantEDGE provides a built-in Geospatial Information System (GIS) that integrates with scenarios.<br>
+
+This new feature provides the following capabilities:
+- definition of geospatial characteristics for different asset types
+  - coordinates: devices (UE), point-of-access (PoA) & compute nodes (fog, edge, cloud)
+  - wireless signal limits: PoAs
+  - path/speed/end-of-path (EOP) actions: UEs
+- configuration/visualization of geospatial characteristics via map interaction
+- observation of geospatial assets on map at runtime
+- automations:
+  - v1.5 - mobility events: UE connects to the closest PoA in range
+  - v1.5 - UE movement: UE follows defined path according to speed & EOP
+  - v1.5 - PoA in-range events: generates event listing all PoA in range
+  - Future Release - net.char events: drive network characteristics based on distance from PoA
+  - Provides a more complete emulation for Location and RNI services
+  - others?
+
+Want to know more on this feature: [Geospatial Information System (GIS)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gis)

@@ -14,31 +14,37 @@ This section describes how to learn, integrate and use the various AdvantEDGE's 
 - [APIs Overview](#apis-overview) - High level description
 - [Working with APIs](#working-with-apis) - Finding/Viewing/Experimenting/Interfacing<br>
   - Micro-Service APIs:
-    - [Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-controller)
-    - [Location API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-location)
-    - [Application State Transfer API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-application-state-transfer)
+    - [Platform Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-platform-ctrl)
+    - [Sandbox Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-sandbox-ctrl)
+    - [Monitoring Engine API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-mon-engine)
+    - [GIS Engine API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-gis-engine)
     - [Metrics API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-metrics)
+    - [Location API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-location)
+    - [RNIS API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-rnis)
+    - [Application State Transfer API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-application-state-transfer)
   - Notification APIs:
-    - [Location Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-location)
-    - [Application State Transfer Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-application-state-transfer)
     - [Metrics Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-metrics)
+    - [Location Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-location)
+    - [RNIS Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-rnis)
+    - [Application State Transfer Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-application-state-transfer)
 
 ## APIs Overview
 AdvantEDGE is a RESTful system and as such it exposes various REST-compliant APIs. These allow external users to interact with the platform.
 
-The APIs are subdivided in two categories: the Controller API and Services APIs
+The APIs are subdivided in two categories: the Controller API and Edge Services APIs
 
-_[Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-controller)_ is the main entry point to the platform, it allows to perform CRUD operations on the scenario store, control the scenario deployment lifecycle, inject events in the active scenario and monitor the platform state.
+_Controller API_ is the main entry point to the platform, it allows to perform CRUD operations on the scenarios & sandboxes, control scenario lifecycle, inject events in active scenarios, control GIS automations, monitor platform state and much more.<br>
+Technically, the _Controller API_ is a composition of multiple different APIs that are combined by the Ingress controller to look as a single monolithic API.<br>By default the controller API is exposed on port 80 & 443 of the node where AdvantEDGE is deployed.
 
-_Services APIs_ are independent built-in services offered by AdvantEDGE. Services can be classified as Edge Services or Platform Services depending wether they are targetted to be used by an edge application or not.
+_Edge Services APIs_ are independent built-in edge services offered out-of-the-box by AdvantEDGE. These services typically do not play a role at the platform level but are mainly services targeted to be used by an edge application running as part of a scenario. These services are also exposed externally via the ingress controller - they are typically used be a user's edge application running internally or externally to the platform.
 
-The following services are currently offered:
+The following edge services are currently offered:
 
 Service | Description
 ---------|------------
 _[Location](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-location)_   | An Edge Service that allow edge application to learn & be notified of UE location based on ETSI-MEC 013 Location API specification
+_[Radio Network Information](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-rnis)_   | An Edge Service that allow edge application to learn & be notified about radio network conditions, measurement information related to the user plane (3GPP) and devices connected to the radio node(s) based on ETSI-MEC 012 RNIS API specification
 _[Application State Transfer](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-application-state-transfer)_ | An Edge Service that facilitates UE state transfer between edge application instances
-_[Metrics](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-metrics)_ | A Platform Service providing access to various run-time platform and scenario  metrics
 
 ## Working with APIs
 AdvantEDGE follow the [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification) (OAS) standard to define the platform APIs. Our APIs are currently aligned on OAS 2.0 version of the standard (formerly known as Swagger 2.0)

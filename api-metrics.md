@@ -1,5 +1,5 @@
 # AdvantEDGE Metrics Service REST API
-Metrics Service provides metrics about the active scenario <p>**Micro-service**<br>[meep-metrics-engine](https://github.com/InterDigitalInc/AdvantEDGE/tree/master/go-apps/meep-metrics-engine) <p>**Type & Usage**<br>Platform Service used by control/monitoring software and possibly by edge applications that require metrics <p>**Details**<br>API details available at _your-AdvantEDGE-ip-address:30000/api_ <p>**Default Port**<br>`30008`
+Metrics Service provides metrics about the active scenario <p>**Micro-service**<br>[meep-metrics-engine](https://github.com/InterDigitalInc/AdvantEDGE/tree/master/go-apps/meep-metrics-engine) <p>**Type & Usage**<br>Platform Service used by control/monitoring software and possibly by edge applications that require metrics <p>**Details**<br>API details available at _your-AdvantEDGE-ip-address/api_
 
 ## Version: 1.0.0
 
@@ -10,6 +10,27 @@ AdvantEDGE@InterDigital.com
 **License:** [Apache 2.0](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/LICENSE)
 
 [GitHub Wiki](https://github.com/InterDigitalInc/AdvantEDGE/wiki)
+### /metrics/query/http
+
+#### POST
+##### Description:
+
+Returns Http metrics according to specificed parameters
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| params | body | Query parameters | Yes | [HttpQueryParams](#httpqueryparams) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [HttpMetricList](#httpmetriclist) |
+| 404 | Not found |  |
+| 500 | Internal server error |  |
+
 ### /metrics/query/network
 
 #### POST
