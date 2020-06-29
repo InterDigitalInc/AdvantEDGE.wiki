@@ -1,14 +1,14 @@
 ![AdvantEDGE-logo](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/AdvantEDGE-logo_Blue-01.png)
+------
+AdvantEDGE is a Mobile Edge Emulation Platform (MEEP) that runs on Docker & Kubernetes.<br><br>
 
-AdvantEDGE is a Mobile Edge Emulation Platform (MEEP) that runs on Docker & Kubernetes.
-
-> AdvantEDGE provides an emulation environment, enabling experimentation with Edge Computing Technologies, Applications, and Services.  The platform facilitates users to explore edge / fog deployment models and their impact to applications and services in short and agile iterations.
+AdvantEDGE provides an emulation environment, enabling experimentation with Edge Computing Technologies, Applications, and Services.  The platform facilitates exploring edge / fog deployment models and their impact on applications and services in short and agile iterations.
 
 ## Motivation
 
 - [x] **Accelerate Mobile Edge Computing adoption**
-- [x] **Discover new edge application use cases & services**
-- [x] **Help to answer questions such as:**
+- [x] **Help Discover new edge application use cases & services**
+- [x] **Help answer questions such as:**
   - Where should my application components be located in the edge network?
   - How do network characteristics (such as latency, jitter, and packet loss) impact my application or service?
   - How will my application behave when the user moves within and across access networks?
@@ -77,16 +77,15 @@ Before getting started we recommend familiarity with key [AdvantEDGE platform co
 The AdvantEDGE platform test procedures are described [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/test-advantedge)
 
 ## How to Contribute
+**NEW!** <br>
+Starting June 2020 with v1.5 release, we can start accepting contributions to the project.
 
-We welcome feedback and improvement suggestions. Please open a Git issue in the repo to report bugs or request enhancements.
+If you like this project and would like to participate in its evolution, you can find information on contributing [here](https://github.com/InterDigitalInc/AdvantEDGE/CONTRIBUTING.md)
 
-At this time, we are not ready to accept pull requests. However, we plan to do so in the future.
+We still welcome feedback and improvement suggestions via Git issue in the repo for bugs or request enhancements.
 
-In the meantime, if you have interest in becoming an AdvantEDGE contributor, we would like to hear from you.
-
-We can be reached at <AdvantEDGE@InterDigital.com>
+Hope to hear from you...
 
 ## Licensing
 
-Currently licensed under the [Apache 2.0 License](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/LICENSE)
-
+AdvantEDGE is licensed under under the [Apache License, Version 2.0](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/LICENSE)
