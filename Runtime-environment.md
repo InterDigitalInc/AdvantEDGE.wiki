@@ -6,6 +6,13 @@ AdvantEDGE runtime environment prerequisites:
 - [Helm](#helm)
 - [GPU Support](#gpu-support)
 
+## Runtime Environment Installation
+
+The AdvantEDGE runtime environment installation procedures are provided in the following sections. You may run the them manually or using Ansible Playbooks as described in the [Install with Ansible](https://github.com/InterDigitalInc/AdvantEDGE/wiki/install-with-ansible) page.
+
+>**IMPORTANT NOTE**<br>
+Ansible Playbook installation is currently released as _Beta_.
+
 ## Ubuntu
 
 There are many installation guides out there; we use [this one](https://tutorials.ubuntu.com/tutorial/tutorial-install-ubuntu-desktop#0)
