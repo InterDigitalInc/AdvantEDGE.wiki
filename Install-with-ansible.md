@@ -1,8 +1,8 @@
 AdvantEDGE comes with a set of Ansible playbooks to streamline platform environment setup.
 
->**Playbooks are currently a _Beta_ feature**<br>
-They are available for configuring the runtime environment (development environment on the way...)<br><br>
-We've used them to setup multiple systems/VMs and as such, you are welcome to try them<br>
+>**Playbooks are currently a _beta-feature_**<br>
+They are available for configuring the runtime environment<br>(dev. environment coming soon...)<br><br>
+We've used them to setup multiple systems/VMs and are confident they will work, so you are welcome to try them<br>
 To help us sanitize Playbooks, let us know in [GitHub Issues](https://github.com/InterDigitalInc/AdvantEDGE/issues) if you encounter problems.
 
 ## Ansible Installation
