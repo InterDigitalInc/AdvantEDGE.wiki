@@ -1,7 +1,9 @@
-The AdvantEDGE repo comes with a set of Ansible playbooks to streamline platform environment setup.
+AdvantEDGE comes with a set of Ansible playbooks to streamline platform environment setup.
 
->**IMPORTANT NOTE**<br>
-Playbook installation is _Beta_ and currently supports only the runtime environment.
+>**Playbooks are currently a _Beta_ feature**<br>
+They are available for configuring the runtime environment (development environment on the way...)<br><br>
+We've used them to setup multiple systems/VMs and as such, you are welcome to try them<br>
+To help us sanitize Playbooks, let us know in [GitHub Issues](https://github.com/InterDigitalInc/AdvantEDGE/issues) if you encounter problems.
 
 ## Ansible Installation
 
@@ -28,9 +30,9 @@ You must update the _hosts.ini_ inventory file to match your setup before runnin
 ## Usage
 
 To run a playbook you must:
-- Enable SSH access to your managed hosts
-- Update the _hosts.ini_ inventory file with host IP addresses and user names
-- Run the playbook using the _ansible-playbook_ command
+- Enable SSH access to your managed hosts (e.g. you must be able to ssh into the system)
+- Update the _hosts.ini_ inventory file (the one in the repo's playbooks folder) with host IP addresse(s) and user name(s)
+- Run the playbook using the _ansible-playbook_ command:
 
 ```
 # Install Runtime Environment
@@ -41,4 +43,5 @@ ANSIBLE_CONFIG=./ansible.cfg ansible-playbook uninstall-runtime-env.yml
 ```
 
 >**NOTE**<br>
-You will be prompted for SSH & sudo passwords when you run a playbook. This allows ansible to connect to the managed hosts and to run tasks with elevated privileges when necessary.
+You will be prompted for SSH & sudo passwords when you run a playbook.<br>
+This allows ansible to connect to the managed hosts and to run tasks with elevated privileges when necessary.
