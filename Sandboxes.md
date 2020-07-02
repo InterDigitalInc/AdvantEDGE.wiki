@@ -31,6 +31,6 @@ Once the sandbox is created, the scenario buttons are enabled and a scenario can
 
 Selecting another sandbox using the drop-down menu switches the dashboards and displayed information to the new sandbox.
 
-A single user or many users can create multiple sandboxes they exhaust the system resources.
+A single user or many users can create multiple sandboxes until they exhaust the system resources.
 
 ![sandbox-create2.md](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/sandbox-create2.png)
