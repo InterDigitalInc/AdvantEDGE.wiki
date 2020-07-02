@@ -61,7 +61,7 @@ Finally note that not all component of the system offer a REST API.
 ###### Viewing API Specification
 While YAML format is a convenient way to define an API, it is not a user friendly one to look at the API and understand its structure and details.
 
-For that reason, AdvantEDGE (version 1.3.0+) provides a specification viewer with the AdvantEDGE Controller. Once the AdvantEDGE platform is deployed, simply access the _your-ip-address:30000/api_ endpoint from a browser to access the Swagger UI.
+For that reason, AdvantEDGE provides a specification viewer with the AdvantEDGE Controller. Once the AdvantEDGE platform is deployed, simply access the _your-ip-address/api/_ endpoint from a browser to access the Swagger UI. For sandbox-specific APIs, simply access the _your-ip-address/your-sandbox-name/api/_ endpoint.
 
 Swagger-UI (shown below) provides a convenient point-and-click interface to view API details (by clicking an operation) and a drop down menu (top right) to select the desired API.
 ![swagger-ui](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/swagger-ui.png)

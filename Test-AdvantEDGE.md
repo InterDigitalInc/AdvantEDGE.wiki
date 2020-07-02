@@ -41,13 +41,13 @@ Test specification files are located [here](https://github.com/InterDigitalInc/A
 ```
 # Run Cypress tests using CLI
 cd ~/AdvantEDGE/test
-npm run cy:run
+./run-cypress.sh
 ```
 
 >**NOTE**<br>
->Default AdvantEDGE URL used by cypress is http://127.0.0.1:30000<br>
+>Default AdvantEDGE URL used by cypress is http://127.0.0.1<br>
 >To run tests using another deployment:<br>
->`npm run cy:run -- --env meep_url="http://<Node IP>:<MEEP FE port>"`
+>`npm run cy:run -- --env meep_url="http://<Node IP>"`
 
 
 ## Cypress GUI
@@ -59,9 +59,9 @@ npm run cy:open
 ```
 
 >**NOTE**<br>
->Default AdvantEDGE URL used by cypress is http://127.0.0.1:30000<br>
+>Default AdvantEDGE URL used by cypress is http://127.0.0.1<br>
 >To run tests using another deployment:<br>
->`npm run cy:open -- --env meep_url="http://<Node IP>:<MEEP FE port>"`
+>`npm run cy:open -- --env meep_url="http://<Node IP>"`
 
 >**NOTE**<br>
 >Cypress may crash if max inotify watchers is too low. To fix this run the command:<br>

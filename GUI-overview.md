@@ -1,6 +1,6 @@
-The AdvantEDGE GUI can be accessed using a standard browser on port 30000 of the node where AdvantEDGE is deployed
+The AdvantEDGE GUI can be accessed using a standard browser on standard HTTP/HTTPS ports 80/443 of the node where AdvantEDGE is deployed.
 
-Either `<your-node-ipaddress>:30000` or `<your-node-URL>:30000` should do the trick
+Either `<your-node-ipaddress>` or `<your-node-URL>` should do the trick.
 > We currently do not perform cross-browser compatibility tests <br>Therefore your best chance of success is using Chrome
 
 The GUI is sub-divided in 3 main areas:
