@@ -23,7 +23,7 @@
 #### [Runtime Env](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
 #### [Development Env](https://github.com/InterDigitalInc/AdvantEDGE/wiki/development-environment)
 #### [Install with Ansible<br>_beta-feature_](https://github.com/InterDigitalInc/AdvantEDGE/wiki/install-with-ansible)
-#### [Deployment details](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deployment-details)
+#### [Deployment cheat-sheet](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deployment-details)
 #### [Build](https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-advantedge)
 #### [Deploy](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deploy-advantedge)
 #### [Upgrade](https://github.com/InterDigitalInc/AdvantEDGE/wiki/upgrade-advantedge)
