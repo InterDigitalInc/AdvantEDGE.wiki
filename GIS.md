@@ -46,7 +46,7 @@ It is possible to interact with the map to place an element on the map, move an 
 Other data such as PoA signal radius, speed or EOP action are defined directly in the configuration pane.<br>
  Note that when interacting with the map to configure geospatial data or any other configuration field, it is necessary to hit the `APPLY` button so modifications are retained.
 
-![gis-config.md](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/gis-config.md)
+![gis-config.png](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/gis-config.png)
 
 Once the model has been updated, save it in the scenario store.
 
@@ -55,13 +55,13 @@ At deployment time, a scenario containing geospatial data will automatically pop
 
 Form the execution tab, it is possible to visualize assets on a map by selecting the map view from the dashboard menu.
 
-![gis-exec-dashboard.png](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/gis-exec-dashboard.md)
+![gis-exec-dashboard.png](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/gis-exec-dashboard.png)
 
 Once the scenario is successfully deployed, the gis-engine will refresh location of the various assets according to scenario evolution.
 
 If everything is static on the map, you may need to enable one or more automation modes; this is done by opening the event menu and selecting `automation` as shown below.
 
-![gis-exec-event.png](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/gis-exec-event.md)
+![gis-exec-event.png](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/gis-exec-event.png)
 
 Automations:
 - _Movement_ - toggles UE movement according to their respective paths
