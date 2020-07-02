@@ -16,9 +16,9 @@ No  | Description | Command
 6   | `meepctl dockerize all`               | Generate core pod containers
 7   | `meepctl deploy core`                 | Deploy platform core pods
 
-- skip #2/3 on version change
-- skip #1/2/3 on restart
-- skip #1/2/3/4 on recompile & restart
+- _skip #2/3 on version change_
+- _skip #1/2/3 on restart all_
+- _skip #1/2/3/4 on recompile & restart without changing deps_
 
 Shutting down
 
@@ -27,11 +27,11 @@ No  | Description | Command
 1   | `meepctl delete core`         | Deletes platform core pods
 2   | `meepctl delete dep`          | Deletes dependencies pods
 
-- Manually cleaning un-terminated sandbox pods after deleting platform
+Manually cleaning un-terminated sandbox pods after deleting platform
 ```
 helm ls --short | grep <sandbox-name> | xargs -L1 helm delete --purge
 ```
-- Manually cleaning un-terminated scenario pods after deleting platform
+Manually cleaning un-terminated scenario pods after deleting platform
 ```
 helm ls --short | grep <scenario-name> | xargs -L1 helm delete --purge
 ```
