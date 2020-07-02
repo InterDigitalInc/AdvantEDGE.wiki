@@ -8,10 +8,10 @@ AdvantEDGE runtime environment prerequisites:
 
 ## Runtime Environment Installation
 
-The AdvantEDGE runtime environment installation procedures are provided in the following sections. You may run the them manually or using Ansible Playbooks as described in the [Install with Ansible](https://github.com/InterDigitalInc/AdvantEDGE/wiki/install-with-ansible) page.
+AdvantEDGE runtime environment installation procedures can be performed manually or automatically.
 
->**IMPORTANT NOTE**<br>
-Ansible Playbook installation is currently released as _Beta_.
+- To install **manually** - Read through the following sections
+- To install using **Ansible** (_beta-feature_) - follow this [link](https://github.com/InterDigitalInc/AdvantEDGE/wiki/install-with-ansible)
 
 ## Ubuntu
 
