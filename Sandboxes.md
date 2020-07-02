@@ -25,7 +25,7 @@ The following should therefore be expected:
 
 Using the platform frontend, in the execution tab, a user can create a sandbox by using the `NEW` sandbox button in the upper left corner.
 
-![sandbox-create.md](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/sandbox-create.md)
+![sandbox-create.md](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/sandbox-create.png)
 
 Once the sandbox is created, the scenario buttons are enabled and a scenario can be deployed as per the usual procedure.<br> Once a scenario is deployed, everything that is shown in the dashboards is related to the scenario running in the sandbox.
 
@@ -33,4 +33,4 @@ Selecting another sandbox using the drop-down menu switches the dashboards and d
 
 A single user or many users can create multiple sandboxes they exhaust the system resources.
 
-![sandbox-create2.md](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/sandbox-create2.md)
+![sandbox-create2.md](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/sandbox-create2.png)
