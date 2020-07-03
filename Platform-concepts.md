@@ -91,7 +91,7 @@ The following provides a general overview of a path-segments evaluation between 
 
 ## Events
 
-AdvantEDGE implements the [Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-controller). This API provides an **event** endpoint to modify the running network model topology and network characteristics. Key events are described below.
+AdvantEDGE implements the [Sandbox Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-sandbox-ctrl). This API provides an **event** endpoint to modify the running network model topology and network characteristics. Key events are described below.
 
 ### Network Mobility
 With regards to the AdvantEDGE model, a network mobility event represents a Physical Location (e.g. a UE terminal, a fog node or an edge node) that changes its parent Network Location (e.g. a PoA for UE terminals or fog node, or Zone for edge node). When such an event happens, the network characteristics affecting the moved element are re-calculated by AdvantEDGE.
