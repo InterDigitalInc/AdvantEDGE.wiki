@@ -79,11 +79,11 @@ postgis             |internal | -
 redis               |internal | -
 _PLATFORM_          |
 meep-platform-ctrl  |ingress  | `/`<br>`/api`<br>`/platform-ctrl`
-meep-sandbox-ctrl   |ingress  | `/<sandbox-name>/api`<br>`/<sandbox-name>/sandbox-ctrl`
 meep-mon-engine     |ingress  | `/mon-engine`
 meep-virt-engine    |internal | -
 meep-webhook        |internal | -
 _SANDBOX_           |
+meep-sandbox-ctrl   |ingress  | `/<sandbox-name>/api`<br>`/<sandbox-name>/sandbox-ctrl`
 meep-loc-serv       |ingress  | `/<sandbox-name>/location`
 meep-rnis           |ingress  | `/<sandbox-name>/rni`
 meep-metrics-engine |ingress  | `/<sandbox-name>/metrics`
