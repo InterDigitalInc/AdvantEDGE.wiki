@@ -8,7 +8,7 @@ Reasons may vary, but here's a few examples where integration is useful:
 1. Software automation (ex: scenario lifecycle management)
 1. Software reads metrics from the platform (ex: plot graphs)
 
-This section describes how to learn, integrate and use the various AdvantEDGE's APIs
+This section describes how to learn, integrate and use the various AdvantEDGE APIs
 
 - [APIs Overview](#apis-overview) - High level description
 - [Working with APIs](#working-with-apis) - Finding/Viewing/Experimenting/Interfacing<br>
