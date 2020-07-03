@@ -102,8 +102,17 @@ Drop-down list of available parent nodes. Only shows valid & available parent el
 #### Unique Element Name
 Text field to input network element name. Accepts lowercase alphanumeric or '-' or '.' with a limit of 30 characters.
 
-#### Latency / Latency Variation / Packet Loss / Throughput
+#### Latency / Jitter / Packet Loss / Throughput (DL/UL)
 Number fields to input element network characteristics. Network characteristics are described in more detail [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts#network-characteristics). 
+
+#### Location & Path Coordinates, Radius, End-of-path mode & Velocity
+Text & Number input fields for provisioning geospatial data for physical & network location assets. GIS feature & usage is described in more detail [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gis).
+
+#### MCC / MNC
+Text fields to input 3-digit hexadecimal Mobile Country Code (MCC) and Mobile Network Code (MNC) for simulated 3GPP cellular network. 
+
+#### Default Cell ID / Cell ID
+Text field to enter 28-character bit string cell identifier for a cellular PoA in the simulated 3GPP cellular network.
 
 #### Container Image Name
 Text field to input docker container image name to run. By default, pulls images from [Docker Hub](https://hub.docker.com/) to your local registry. You may use another registry by adding the URL in the container image name (e.g. _meep-docker-registry:30001/demo-server_).
