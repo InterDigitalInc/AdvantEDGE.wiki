@@ -75,21 +75,22 @@ Alternatively `meepctl deploy core --force` achieves the same result.
 Our favorite command to verify if everything is running
 ```
 kubectl get pods | grep meep
-NAME                                       READY   STATUS    RESTARTS   AGE
-meep-couchdb-couchdb-0                     1/1     Running   0          46h
-meep-ctrl-engine-5b498746b6-hd9dq          1/1     Running   0          44h
-meep-docker-registry-6776b4b85d-w7rsn      1/1     Running   0          46h
-meep-grafana-bb7c778c5-j8mgb               1/1     Running   0          46h
-meep-influxdb-0                            1/1     Running   0          46h
-meep-kube-state-metrics-7cddd555b8-jpkm6   1/1     Running   0          46h
-meep-loc-serv-6f98978c6c-q7j2h             1/1     Running   0          44h
-meep-metrics-engine-7cdf9fc6dc-bvw9l       1/1     Running   0          44h
-meep-mg-manager-94fbb8886-gcsqn            1/1     Running   0          44h
-meep-mon-engine-6cfbdcfd54-cvbj7           1/1     Running   0          44h
-meep-redis-master-0                        1/1     Running   0          46h
-meep-redis-slave-746c8776c5-nd2kz          1/1     Running   0          46h
-meep-tc-engine-67cf875f58-2lggl            1/1     Running   0          44h
-meep-webhook-774ddf6c6f-29jfh              1/1     Running   0          44h
+NAME                                           READY   STATUS    RESTARTS   AGE
+meep-couchdb-couchdb-0                         1/1     Running   0          5h25m
+meep-docker-registry-774cf9649-h48ht           1/1     Running   0          5h25m
+meep-grafana-b8bfbcb96-p4szw                   1/1     Running   0          5h25m
+meep-influxdb-0                                1/1     Running   0          5h25m
+meep-ingress-controller-lszrl                  1/1     Running   0          5h25m
+meep-ingress-default-backend-966c8bd5f-sgkkf   1/1     Running   0          5h25m
+meep-kube-state-metrics-7b7dddd865-ljzzr       1/1     Running   0          5h25m
+meep-mon-engine-85dbfb75c4-562s8               1/1     Running   0          5h21m
+meep-open-map-tiles-5d8f57d6fb-2ghsr           1/1     Running   0          5h25m
+meep-platform-ctrl-7fd4496fbd-vnz9l            1/1     Running   0          5h21m
+meep-postgis-0                                 1/1     Running   0          5h25m
+meep-redis-master-0                            1/1     Running   0          5h25m
+meep-redis-slave-7c89f98d5b-h5h9p              1/1     Running   0          5h25m
+meep-virt-engine-7b5889fddc-qdkq2              1/1     Running   0          5h21m
+meep-webhook-5f69db4c49-fd45r                  1/1     Running   0          5h21m
 ```
 
 Alternatively, a green indicator on the top right corner of the frontend indicates that all the pods are running.<br>
