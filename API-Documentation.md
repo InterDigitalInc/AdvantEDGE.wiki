@@ -4,10 +4,9 @@ Advanced users may however want to integrate their software with some of the Adv
 
 Reasons may vary, but here's a few examples where integration is useful:
 1. Software triggers Mobility Events of UEs (ex: a car simulator)
-1. Software changes network characteristics of a PoA (ex. signal strength simulator, load simulation, algorithm training, etc.)
-1. Software automation (ex scenario lifecycle management)
-1. Software reads metrics from the platform (ex. plot graphs)
-1. etc.
+1. Software changes network characteristics of a PoA (ex: signal strength simulator, load simulation, algorithm training, etc.)
+1. Software automation (ex: scenario lifecycle management)
+1. Software reads metrics from the platform (ex: plot graphs)
 
 This section describes how to learn, integrate and use the various AdvantEDGE's APIs
 
