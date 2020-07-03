@@ -54,7 +54,7 @@ In the GitHub repo, each application/package offering an API has a swagger.yaml 
 
 This specification file can be found under the _"component-name"/api/_ folder for Go language and under _component-name"/src/api/"_ folder for JS language
 
-For example, the controller's API is found here: [AdvantEDGE/go-apps/meep-ctrl-engine/api/](https://github.com/InterDigitalInc/AdvantEDGE/tree/master/go-apps/meep-ctrl-engine/api)
+For example, the platform controller's API is found here: [AdvantEDGE/go-apps/meep-platform-ctrl/api/](https://github.com/InterDigitalInc/AdvantEDGE/tree/master/go-apps/meep-platform-ctrl/api)
 
 Finally note that not all component of the system offer a REST API.
 ###### Viewing API Specification
