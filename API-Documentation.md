@@ -32,7 +32,7 @@ AdvantEDGE is a RESTful system and as such it exposes various REST-compliant API
 
 The APIs are subdivided in two categories: the Controller API and Edge Services APIs
 
-_Controller API_ is the main entry point to the platform, it allows to perform CRUD operations on the scenarios & sandboxes, control scenario lifecycle, inject events in active scenarios, control GIS automations, monitor platform state and much more.<br>
+_Controller API_ is the main entry point into the platform to perform CRUD operations on the scenarios & sandboxes, control scenario lifecycle, inject events in active scenarios, control GIS automations, monitor platform state and much more.<br>
 Technically, the _Controller API_ is a composition of multiple different APIs that are combined by the Ingress controller to look as a single monolithic API.<br>By default the controller API is exposed on port 80 & 443 of the node where AdvantEDGE is deployed.
 
 _Edge Services APIs_ are independent built-in edge services offered out-of-the-box by AdvantEDGE. These services typically do not play a role at the platform level but are mainly services targeted to be used by an edge application running as part of a scenario. These services are also exposed externally via the ingress controller - they are typically used be a user's edge application running internally or externally to the platform.
