@@ -4,12 +4,17 @@ The Configuration view provides a graphical interface to perform scenario manage
 
 The Configuration view is divided into the following sections:
 - [Headline bar](#headline-bar)
-- [Scenario visualisation area](#scenario-visualization-area)
+- [Scenario visualization area](#scenario-visualization-area)
 - [Network element configuration pane](#network-element-configuration-pane)
 - [Network element table](#network-element-table)
 
 ## Headline Bar
 The headline bar is always visible within the Configuration view. It provides the following buttons:
+
+### View
+Drop-down menu for selecting visualization area mode to display:
+- Network: Network topology view
+- Map: Map view
 
 ### NEW
 Create a new scenario:
@@ -71,12 +76,18 @@ Export a scenario to a _yaml_ file:
   - Creates a unique download file name if file already exists
 
 ## Scenario Visualization Area
-This area is only visible when a scenario is being configured. It provides a visual representation of the network element hierarchy for the scenario being configured. 
-It is updated whenever a scenario is created, updated, opened, imported or deleted.
+This area is only visible when a scenario is being configured. It provides a visual representation of either the network element hierarchy or geographic position on a map for the scenario being configured. The View drop-down menu is used to toggle the visualization mode. 
+The visualization area is updated whenever a scenario is created, updated, opened, imported or deleted.
 
+### Network View
 We use a 3rd party graphing tool called [vis.js](https://visjs.org/) to create a network view of the scenario elements. You can drag and zoom the network view using the provided controls or using your mouse click & scroll buttons.
 
 The scenario visualization shows basic network element information such as type, name & network characteristics directly in the graph. For more details on a specific element you can click on it to open it in the network element configuration pane. You can switch between elements by clicking on a new one or on the graph background. You can set the network element positions using click & drag.
+
+### Map View
+We use a 3rd party mapping client called [Leaflet](https://leafletjs.com/) to render map tiles. Physical location assets such as UEs, PoAs & Compute nodes are then overlaid on the maps using markers, circles and lines. You can drag and zoom the map view using the provided controls or using your mouse click & scroll buttons.
+
+We use [Leaflet-Geoman](https://geoman.io/leaflet-geoman) to enable location & path editing directly in the Map View for element configuration. You can click on any marker to select it for configuration and then use the buttens on the top-left of the Map View to edit the element. Once changes are finished, the element being configured is updated and the new values can then be applied to the configured scenario.
 
 ## Network Element Configuration Pane
 This pane is only visible when a scenario is being configured. It provides a means of creating, editing, deleting & cloning network elements in the scenario. It provides the following buttons:
