@@ -53,7 +53,7 @@ Once the model has been updated, save it in the scenario store.
 #### Scenario execution
 At deployment time, a scenario containing geospatial data will automatically populate the gis-engine databases.
 
-Form the execution tab, it is possible to visualize assets on a map by selecting the map view from the dashboard menu.
+From the execution tab, it is possible to visualize assets on a map by selecting the map view from the dashboard menu.
 
 ![gis-exec-dashboard.png](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/gis-exec-dashboard.png)
 
