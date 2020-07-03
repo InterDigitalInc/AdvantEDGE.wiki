@@ -1,5 +1,5 @@
-- [Project History](#history)
-- [Project Roadmap](#roadmap)
+- [Project History](#project-progression)
+- [Project Roadmap](#project-roadmap)
 
 ## Project Progression
 | Timeline | Version | Description |
