@@ -6,6 +6,7 @@ The Execution view is divided into the following sections:
 - [Dashboard configuration bar](#dashboard-configuration-bar)
 - [Visualization dashboard](#visualization-dashboard)
 - [Manual event pane](#manual-event-pane)
+- [Automation pane](#automation-pane)
 - [Replay event pane](#replay-event-pane)
 - [Process status table](#process-status-table)
 
@@ -35,13 +36,6 @@ Deactivate a deployed scenario:
   - Closes the Visualization dashboard
   - Closes the Process status table only after all scenario pods have terminated
 
-### REFRESH
-Refresh the frontend state of the deployed scenario:
-- Retrieves the deployed scenario state from the backend
-  - Updates the Visualization dashboard views
-
-> **NOTE:** The Automatic Refresh setting in the [Settings View](https://github.com/InterDigitalInc/AdvantEDGE/wiki/settings-view) can be used to trigger a periodic refresh.
-
 ### EVENT
 Opens the event configuration bar.
 
@@ -53,6 +47,9 @@ This section provides controls for event pane selection and replay file creation
 
 ### MANUAL
 Opens the Manual event pane for event configuration.
+
+### AUTOMATION
+Opens the Automation pane for automation configuration.
 
 ### AUTO-REPLAY
 Opens the Auto-replay event pane for event configuration.
@@ -74,6 +71,7 @@ This section provides the following configuration controls for the Visualization
 ### VIEW 1 & 2
 Drop-down menus to select the visualizations to display in the Visualization dashboard. You may configure a single view or two views to display side-by-side. You can choose from the following views:
 - Network Topology
+- Map View
 - Network Metrics Point-to-Point
 - Network Metrics Aggregation
 - None
@@ -97,6 +95,11 @@ This section is only visible when a scenario is deployed. It displays the views 
 This view provides a visual representation of the network element hierarchy for the deployed scenario. It is updated whenever a scenario is deployed, refreshed or terminated. It shows basic network element information such as type, name & network characteristics directly in the graph.
 
 We use a 3rd party graphing tool called [vis.js](https://visjs.org/) to create a network view of the scenario elements. You can drag and zoom the network view using the provided controls or using your mouse click & scroll buttons.
+
+### Map View
+This view provides a visual representation of the network element geographic positions on a map for the deployed scenario. It is updated whenever a scenario is deployed, refreshed or terminated.
+
+We use a 3rd party mapping client called [Leaflet](https://leafletjs.com/) to render map tiles. Physical location assets such as UEs, PoAs & Compute nodes are then overlaid on the maps using markers, circles and lines. You can drag and zoom the map view using the provided controls or using your mouse click & scroll buttons. Hovering over a marker displays its name, and clicking on a marker opens a tooltip with the asset name, position, range, end-of-path mode & velocity, when applicable.
 
 ### Network Metrics Point-to-Point
 This view loads the Network Metrics Point-to-Point Grafana Dashboard in an iframe. This dashboard monitors the deployed scenario and provides some latency and traffic metrics between the configured source and destination nodes. It displays instantaneous measurements for round-trip ping time and UL & DL throughput, as well as a graph of these measurements over the last minute.
@@ -138,6 +141,18 @@ Drop-down menu to select the network element to be updated.
 
 #### Latency / Latency Variation / Packet Loss / Throughput
 Number fields to input element network characteristics to be sent in the event. Network characteristics are described in more detail [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts#network-characteristics).
+
+## Automation Pane
+This pane is used to enable/disable GIS automations. More details on GIS automations can be found [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gis).
+
+### Movement
+Toggles UE movement according to their respective paths.
+
+### Mobility
+Toggles automatic generation of mobility events.
+
+### PoA-in-Range
+Generates the PoA in range events necessary for the state transfer service.
 
 ## Replay Event Pane
 This pane provides the following controls for replay file execution in the backend:
