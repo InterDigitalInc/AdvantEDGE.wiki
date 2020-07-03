@@ -45,7 +45,6 @@ Location | Usage
 `~/AdvantEDGE/.meepctl-repocfg.yaml`  | meepctl CLI tool repo configuration file
 `~/gocode/bin/meepctl`                | meepctl installation folder
 `~/.meep/`                            | platform files, pods persistent storage
-`~/.meep/active/`                     | active scenarios charts
 `~/.meep/certs/`                      | certificates
 `~/.meep/codecov/`                    | code coverage reports
 `~/.meep/codecov-bak/`                | previous code coverage reports
