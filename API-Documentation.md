@@ -117,10 +117,10 @@ java -jar swagger-codegen-cli.jar help generate
 Finally, here are some code-gen examples for generating the AdvantEDGE Controller client package for various languages
 ```
 # Generating Controller Client API (go)'
-java -jar swagger-codegen-cli.jar generate -i meep-ctrl-engine-api.yaml -l go -o ./ctrl-engine-client/go -DpackageName=client
+java -jar swagger-codegen-cli.jar generate -i meep-platform-ctrl-api.yaml -l go -o ./platform-ctrl-client/go -DpackageName=client
 # Generating Controller Engine Client API (python)'
-java -jar swagger-codegen-cli.jar generate -i meep-ctrl-engine-api.yaml -l python -o ./ctrl-engine-client/python -DpackageName=client
+java -jar swagger-codegen-cli.jar generate -i meep-platform-ctrl-api.yaml -l python -o ./platform-ctrl-client/python -DpackageName=client
 # Generating Controller Engine Client API (javascript)'
-java -jar swagger-codegen-cli.jar generate -i meep-ctrl-engine-api.yaml -l javascript -o ./ctrl-engine-client/js/
+java -jar swagger-codegen-cli.jar generate -i meep-platform-ctrl-api.yaml -l javascript -o ./platform-ctrl-client/js/
 ```
 How to use the generated package from your codebase is described in the generated README file.
