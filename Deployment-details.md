@@ -1,7 +1,7 @@
 This page describes deployment details of AdvantEDGE default configuration.
 
 ## Deployment cheat sheet
-The following steps are a summary of the steps to follow to perform specific AdvantEDGE tasks.<br>
+The following list is a summary of steps to follow to perform specific AdvantEDGE tasks.<br>
 Requires _Runtime & Build environment setup_ + `git clone https://github.com/InterDigitalInc/AdvantEDGE.git`
 
 Bootstrapping (first time & after repo upgrade)
