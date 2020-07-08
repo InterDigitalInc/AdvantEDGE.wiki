@@ -30,9 +30,9 @@
   | Facilitate installation process | Simplify installation process by using Ansible|
   | Improved VM support | Provide guidance on installing AdvantEDGE in VM environment|
   | Compute & Memory limitations | Provide capability to limit compute & memory allocated to a container from within the scenario |
-  | Security improvements | TBD
-  | Multi-user isolation | TBD
-  | Disconnected UE & compute node | TBD
-  | Metrics recording trigger | TBD
-  | GIS Automated Net.Char. | TBD
+  | Security improvements | Provide login/logout capabilities
+  | Multi-user isolation | Isolate user sandboxes
+  | Disconnected UE & compute node | Support disconnected UE/compute nodes (may be related to Network Connectivity Events)
+  | Metrics recording trigger | Start recording metrics on a user generated events
+  | GIS Automated Net.Char. | Network characteristics influenced by geo-location
   
