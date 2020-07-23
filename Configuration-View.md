@@ -179,7 +179,9 @@ When installing the user-defined chart, the _--name_ argument and the _fullnameO
 > **NOTE:** For more information on writing helm charts see the [Helm](https://helm.sh/) website or the [Helm Charts repository](https://github.com/helm/charts) for examples.
 
 #### User Chart Location
-Text field to input the user-defined chart location **on the backend host where the Virtualization Engine is running**. A full path is required, with the exception of the '~' character that is replaced by the _$HOME_ path.
+Text field to input the user-defined chart location used by the Virtualization Engine. User-defined charts must be placed on the k8s master node at the following location: `~/.meep/virt-engine/user-charts/`. The Virtualization Engine uses the **relative path** provided in the _user chart location_ field to retrieve the requested user-defined charts from this folder.
+
+> **NOTE:** For AdvantEDGE versions older than v1.5.0, user charts may be placed anywhere on the backend host where the Virtualization Engine is running. This user chart location must to be specified as a full path, with the exception of the '~' character that is replaced by the _$HOME_ path.
 
 #### User Chart Group
 Text field to input the user chart service information. This field provides the necessary details about the user chart service to enable network characteristics and mobility group management. If not specified, the user chart services may be accessed but will bypass traffic management.
@@ -193,7 +195,9 @@ The field is formatted as follows: _`Svc instance:svc group name:port:protocol`_
 > **NOTE:** The platform currently supports provisioning for a single user chart service.
 
 #### User Chart Alternate Values
-Text field to input the path to an alternate _values.yaml_ file to use during chart installation. A full path is required, with the exception of the '~' character that is replaced by the _$HOME_ path.
+Text field to input the path to an alternate _values.yaml_ file to use during chart installation. Alternate _values.yaml_ files must be placed on the k8s master node at the following location: `~/.meep/virt-engine/user-charts/`. The Virtualization Engine uses the **relative path** provided in the _user chart alternate values_ field to retrieve the requested alternate _values.yaml_ files from this folder.
+
+> **NOTE:** For AdvantEDGE versions older than v1.5.0, alternate _values.yaml_ files may be placed anywhere on the backend host where the Virtualization Engine is running. A full path is required, with the exception of the '~' character that is replaced by the _$HOME_ path.
 
 ### DELETE
 Remove an existing scenario element:
