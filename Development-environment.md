@@ -38,10 +38,10 @@ sudo tar -C /usr/local -xzf go$VERSION.$OS-$ARCH.tar.gz
 mkdir -p ~/gocode/bin
 ```
 
-###### STEP 4 - Update PATH in profile
+###### STEP 4 - Update PATH in bashrc
 
 ```
-# Add the following lines at the end of your $HOME/.profile
+# Add the following lines at the end of your $HOME/.bashrc
 export GOPATH=$HOME/gocode
 export PATH=$PATH:$GOPATH/bin:/usr/local/go/bin
 ```
@@ -49,7 +49,7 @@ export PATH=$PATH:$GOPATH/bin:/usr/local/go/bin
 ###### STEP 5 - Apply profile updates
 
 ```
-source ~/.profile
+source ~/.bashrc
 ```
 
 ###### STEP 6 - Verify install
