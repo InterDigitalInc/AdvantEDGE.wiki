@@ -5,6 +5,8 @@ The Monitoring view is divided into the following sections:
 - [Dashboard configuration pane](#dashboard-configuration-pane)
 - [Visualization iframe](#visualization-iframe)
 
+> **NOTE:**  Other views can be found in the [GUI Overview wiki page](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gui-overview)
+
 ## Headline Bar
 This bar is always visible within the Execution view. It provides the following buttons:
 

@@ -15,8 +15,8 @@ The Drawer allows to select which view to display in the Main Area. It can be hi
 
 Drawer Item | Description
 ------ | --------
-_Configure_ | Scenarios management operations (create/delete/open/import/export)
-_Execute_ | Scenarios runtime operations (deploy/terminate/events)
+_Configure_ | Scenario management operations (create/delete/open/import/export)
+_Execute_ | Scenario runtime operations (deploy/terminate/events)
 _Monitor_ | Scenario monitoring (visualization dashboards)
 _Settings_ | AdvantEDGE platform settings
 

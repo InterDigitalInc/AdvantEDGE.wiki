@@ -19,7 +19,7 @@ There are many installation guides out there; we use [this one](https://tutorial
 
 Versions we use:
 
-- 16.04 LTS and 18.04 LTS
+- 18.04 LTS and 20.04 LTS <br> _(version 16.04 LTS used to work - not tested anymore)_
 - Kernel: 4.4, 4.15, 4.18 and 5.3
 
 ## Dockers
@@ -28,7 +28,7 @@ We typically use the convenience script procedure for the community edition from
 
 Versions we use:
 
-- 17.03, 18.03, 18.09, 19.03
+- 19.03 <br> _(versions 17.03, 18.03, 18.09 used to work - not tested anymore)_
 
 How we do it:
 
@@ -49,13 +49,12 @@ We use the kubeadm method from [here](https://kubernetes.io/docs/setup/independe
 
 Versions we use:
 
-- 1.13, 1.14, 1.15
+- 1.19, 1.20 <br> _(versions 1.13, 1.14, 1.15 used to work - not tested anymore)_
 
->**IMPORTANT NOTE**<br>
+>**NOTE**<br>
 Helm installation on K8s version 1.16 has a known issue (see [#22](https://github.com/InterDigitalInc/AdvantEDGE/issues/22)).<br>
-The latest supported version in AdvantEDGE is therefore 1.15.
 
->**IMPORTANT NOTE**<br>
+>**NOTE**<br>
 K8s deployment has a dependency on the node's IP address.<br>
 From our experience, it is **strongly recommended** to ensure that your platfrom always gets the same IP address for the main interface when it reboots. It also makes usage of the platform easier since it will reside at a well-known IP on your network.<br>
 Depending on your network setup, this can be achieved either by setting a static IP address on the host or configuring the DHCP server to always give the same IP address to your platform.<br>
@@ -123,7 +122,7 @@ EOF'
 
 # Install latest supported k8s version
 sudo apt-get update
-sudo apt-get install -y kubelet=1.15.4-00 kubeadm=1.15.4-00 kubectl=1.15.4-00 kubernetes-cni=0.7.5-00
+sudo apt-get install -y kubelet=1.19.1-00 kubeadm=1.19.1-00 kubectl=1.19.1-00 kubernetes-cni=0.8.7-00
 
 # Lock current version
 sudo apt-mark hold kubelet kubeadm kubectl
@@ -209,69 +208,66 @@ sudo systemctl restart docker
 
 ## Helm
 
-We use [this](https://v2.helm.sh/docs/using_helm/#installing-helm) procedure
+We use [this](https://helm.sh/docs/intro/install/) procedure
 
 Versions we use:
 
-- 2.16
+- 3.3 <br> _(Helm v2 deprecated)_
+
+> NOTE: Procedure is slightly different when upgrading Helm v2 to v3 versus installing Helm v3 from scratch
 
 How we do it:
 
-###### STEP 1 - Install Helm [(details)](https://v2.helm.sh/docs/using_helm/#installing-helm)
+#### Install Helm from scratch[(details)](https://helm.sh/docs/intro/install/)
 
 ```
-sudo snap install helm --channel=2.16/stable --classic
+sudo snap install helm --channel=3.3/stable --classic
 
-# If already installed, use the refresh command below instead
-sudo snap refresh helm --channel=2.16/stable --classic
+# If you have already installed helm v3, use the refresh command below to configure it to 3.3 instead
+sudo snap refresh helm --channel=3.3/stable --classic
 ```
 
->**IMPORTANT NOTE**<br>
-Helm v3 release is currently not supported by AdvantEDGE (see issue [#50](https://github.com/InterDigitalInc/AdvantEDGE/issues/50)).<br>
-The latest supported version is therefore v2.16. If v3 is automatically<br>
-installed by snap, use the above commands to install v2.16.
+#### Upgrade Helm v2 to v3
 
-###### STEP 2 - Install Tiller [(details)](https://v2.helm.sh/docs/using_helm/#installing-tiller)
+###### STEP 1 - Delete all your deployment running in k8s.
 
-```
-helm init
-```
-
-###### STEP 3 - Configure Tiller
+###### STEP 2 - Install Helm v3
 
 ```
-# Create Tiller service account
-kubectl create serviceaccount tiller --namespace kube-system
-
-# Create Tiller cluster role binding
-cat > tiller-crb.yaml <<EOF
-kind: ClusterRoleBinding
-apiVersion: rbac.authorization.k8s.io/v1beta1
-metadata:
-  name: tiller
-subjects:
-- kind: ServiceAccount
-  name: tiller
-  namespace: kube-system
-roleRef:
-  kind: ClusterRole
-  name: cluster-admin
-  apiGroup: ""
-EOF
-
-kubectl create -f tiller-crb.yaml
-
-# Re-initialize Tiller with crb
-helm init --service-account tiller --upgrade
+sudo snap refresh helm --channel=3.3/stable --classic
 ```
 
-###### STEP 4 - Configure repo
+###### STEP 3 - Check helm installation
 
 ```
-# Enable incubator charts
-helm repo add incubator https://kubernetes-charts-incubator.storage.googleapis.com/
+helm version
+# Output should show version as 3.3.1
+```
 
-helm repo update
+###### STEP 4 - Download helm v2 to v3 plugin to get the helm v2 configuration and data
+
+```
+helm plugin install https://github.com/helm/helm-2to3  
+
+helm plugin list
+# This should show that 2to3 plugin is downloaded
+# Note: Please check that all Helm v2 plugins that you have installed previously, work fine with the Helm v3, and remove the plugins that do not work with v3.
+```
+
+###### STEP 5 - Migrate Helm v2 configurations
+
+```
+helm 2to3 move config
+
+helm repo list
+# This will show all the repositories you had added for Helm v2
+```
+
+###### Optional Step - Clean up of Helm v2 data and releases
+
+```
+helm 2to3 cleanup
+# It will clean configurations (helm v2 home directory), remove tiller and delete v2 release data. It will not be possible to restore them if you haven't made a backup of the releases. Helm v2 will not be usable afterwards.
 ```
 
 ## GPU Support

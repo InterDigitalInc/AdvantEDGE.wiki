@@ -1,6 +1,12 @@
 ![AdvantEDGE-logo](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/AdvantEDGE-logo_Blue-01.png)
+
 ------
-AdvantEDGE is a Mobile Edge Emulation Platform (MEEP) that runs on Docker & Kubernetes.<br><br>
+
+> **_NEW!_**  --  Reaching out to the team is now easier than ever:  -- just initiate a [discussion](https://github.com/InterDigitalInc/AdvantEDGE/discussions)
+
+------
+
+AdvantEDGE is a Mobile Edge Emulation Platform (MEEP) that runs on Docker & Kubernetes.
 
 AdvantEDGE provides an emulation environment, enabling experimentation with Edge Computing Technologies, Applications, and Services.  The platform facilitates exploring edge / fog deployment models and their impact on applications and services in short and agile iterations.
 
@@ -22,7 +28,7 @@ AdvantEDGE provides an emulation environment, enabling experimentation with Edge
 
 ## Concepts
 
-An understanding of some AdvantEDGE concepts is helpful towards effectively using the platform and understanding how it works.
+Understanding AdvantEDGE core concepts is necessary to effectively use the platform.
 
 Before getting started we recommend familiarity with key [AdvantEDGE platform concepts](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
 
@@ -77,12 +83,11 @@ Before getting started we recommend familiarity with key [AdvantEDGE platform co
 The AdvantEDGE platform test procedures are described [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/test-advantedge)
 
 ## How to Contribute
-**NEW!** <br>
-Starting June 2020 with v1.5 release, we can start accepting contributions to the project.
+As of June 2020, we can accept contributions to the project.
 
 If you like this project and would like to participate in its evolution, you can find information on contributing [here](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/CONTRIBUTING.md)
 
-We still welcome feedback and improvement suggestions via Git issue in the repo for bugs or request enhancements.
+We welcome feedback and improvement suggestions via Git issue in the repo for bugs or request enhancements.
 
 Hope to hear from you...
 

@@ -8,6 +8,8 @@ The Configuration view is divided into the following sections:
 - [Network element configuration pane](#network-element-configuration-pane)
 - [Network element table](#network-element-table)
 
+> **NOTE:**  Other views can be found in the [GUI Overview wiki page](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gui-overview)
+
 ## Headline Bar
 The headline bar is always visible within the Configuration view. It provides the following buttons:
 
@@ -24,7 +26,7 @@ Create a new scenario:
 - Creates a new empty scenario
   - Displays the new scenario in the visualization area
   - Opens the Network Element configuration pane
-  - Shows the Network Element table with a single _SCENARIO_ element
+  - Shows the Network Element table with a single scenario element
 
 > **NOTE:** Operation fails silently if a scenario with the same name already exists. In this case you must click on _NEW_ again and enter a unique scenario name.
 
@@ -116,14 +118,17 @@ Text field to input network element name. Accepts lowercase alphanumeric or '-' 
 #### Latency / Jitter / Packet Loss / Throughput (DL/UL)
 Number fields to input element network characteristics. Network characteristics are described in more detail [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts#network-characteristics). 
 
-#### Location & Path Coordinates, Radius, End-of-path mode & Velocity
-Text & Number input fields for provisioning geospatial data for physical & network location assets. GIS feature & usage is described in more detail [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gis).
-
 #### MCC / MNC
 Text fields to input 3-digit hexadecimal Mobile Country Code (MCC) and Mobile Network Code (MNC) for simulated 3GPP cellular network. 
 
 #### Default Cell ID / Cell ID
 Text field to enter 28-character bit string cell identifier for a cellular PoA in the simulated 3GPP cellular network.
+
+#### Location & Path Coordinates, Radius, End-of-path mode, Velocity & Supported Wireless Types
+Text & Number input fields for provisioning geospatial data for physical & network location assets. GIS feature & usage is described in more detail [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gis).
+
+#### Zone Color
+Text field to enter a 6-character hexadecimal zone color. Value may be set manually or using the provided color picker. This color is used in the map view for PoA icons and ranges that are in the configured zone.
 
 #### Container Image Name
 Text field to input docker container image name to run. By default, pulls images from [Docker Hub](https://hub.docker.com/) to your local registry. You may use another registry by adding the URL in the container image name (e.g. _meep-docker-registry:30001/demo-server_).
@@ -149,10 +154,26 @@ Text field to input the Mobility Group service name. This service identifies the
 Several instances may join the same mobility group in order to offer a multi-edge service. Each service instance must register with the Mobility Group Manager as specified in the [Application State Transfer service](https://github.com/InterDigitalInc/AdvantEDGE/wiki/state-transfer).
 
 #### GPU Count
-Number field to input the number of required GPUs to reserve. The pod will not be scheduled unless the requested number of GPUs are available.
+Number field to input the number of GPUs to reserve. The pod will not be scheduled unless the requested number of GPUs are available.
 
 #### GPU Type
 Drop-down list of currently supported GPU types.
+
+#### Min CPU Count
+Number field to input the minimum number of CPUs to reserve. The pod will not be scheduled unless the requested number of CPUs are available.
+
+CPU resources are measured in CPU units as described in the [k8s documentation](https://kubernetes.io/docs/tasks/configure-pod-container/assign-cpu-resource/#cpu-units). AdvantEDGE currently supports whole or fractional CPU units using a float.
+
+#### Max CPU Count
+Number field to input the maximum number of CPUs to reserve. The pod will not be provided more than _Max CPU_ resources.
+
+CPU resources are measured in CPU units as described in the [k8s documentation](https://kubernetes.io/docs/tasks/configure-pod-container/assign-cpu-resource/#cpu-units). AdvantEDGE currently supports whole or fractional CPU units using a float.
+
+#### Min Memory (MB)
+Number field to input the minimum amount of memory (in MB) to reserve. The pod will not be scheduled unless the requested amount of memory is available.
+
+#### Max Memory (MB)
+Number field to input the maximum amount of memory (in MB) to reserve. The pod will not be provided more than _Max Memory_ resources.
 
 #### Environment Variables
 Text field to input a list of environment variables to set in the k8s container. Accepts a comma-separated list of variables (e.g. VAR=value\[,VAR=value\]) with alphanumeric or '_' or '-' or '.' characters.

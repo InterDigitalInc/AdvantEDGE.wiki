@@ -1,19 +1,20 @@
+# Application State Transfer
 AdvantEDGE provides a state transfer service that facilitates UE state transfer between instances of a multi-edge group.
 
 To use the state transfer service, multi-edge application instances must:
 1. Create & Configure a Mobility Group (MG) using the MG Manager service REST API
-> *Note: The MG is automatically created by the AdvantEDGE platform at scenario deployment time, based on the multi-edge group defined in the scenario; therefore, there is no need to create the MG via the MG Manager API.*
+> _**Note:** The MG is automatically created by the AdvantEDGE platform at scenario deployment time, based on the multi-edge group defined in the scenario; therefore, there is no need to create the MG via the MG Manager API._
 2. Register to the MG using the MG Manager service REST API
 3. Implement the MG Application State Transfer REST API to handle MG application state events
 
 When multi-edge application instances are registered to the MG, the MG Manager informs them when a UE state transfer is needed. They can then transfer the requested UE state to the target application instance(s) via the MG Manager service API.
 
-> *Note: The MG Manager uses the MG configuration to determine when to send events and which events to send to the application instances.*
+> _**Note:** The MG Manager uses the MG configuration to determine when to send events and which events to send to the application instances._
 
-The Edge Application State Transfer & AdvantEDGE Controller REST API definitions can be found here:
-- [Mobility Group Manager REST API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/go-apps/meep-mg-manager/api/swagger.yaml)
-- [Mobility Group Application REST API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/go-apps/meep-mg-manager/client-app-api/swagger.yaml)
-- [Controller REST API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/go-apps/meep-ctrl-engine/api/swagger.yaml)
+The Edge Application State Transfer & AdvantEDGE Sandbox Controller REST API definitions can be found here:
+- Mobility Group Manager API [Documentation](https://github.com/InterDigitalInc/AdvantEDGE/tree/master/docs/api-mg-manager) & [Specification](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/go-apps/meep-mg-manager/api/swagger.yaml)
+- Mobility Group Application API [Documentation](https://github.com/InterDigitalInc/AdvantEDGE/tree/master/docs/api-mg-manager-notif) & [Specification](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/go-apps/meep-mg-manager/client-app-api/swagger.yaml)
+- Sandbox Controller API [Documentation](https://github.com/InterDigitalInc/AdvantEDGE/tree/master/docs/api-sandbox-ctrl) & [Specification](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/go-apps/meep-sandbox-ctrl/api/swagger.yaml)
 
 ## Mobility Group Creation
 Mobility Groups are automatically created at scenario deployment time based on the multi-edge groups defined in the scenario.
@@ -28,7 +29,7 @@ The AdvantEDGE platform uses the following default MG configuration:
 MG Config Param        | Default Value    | Description
 -----------------------|------------------|------------
 stateTransferMode      | STATE-MANAGED    | MG Manager is used to transfer UE state
-stateTransferTrigger   | NET-LOC-IN-RANGE | The following state transfer events are sent to trigger UE state transfer:<ul><li>STATE-TRANSFER-START:<ul><li>Sent when UE is in range of a POA with a different edge service instance</li><li>Triggered by a POAS-IN-RANGE event sent to MEEP Controller</li></ul> <li>STATE-TRANSFER-COMPLETE: <ul><li>Sent when UE moves to a POA with a different edge service instance</li><li>Triggered by a UE-MOBILITY event sent to MEEP Controller</li></ul> <li>STATE-TRANSFER-CANCEL:<ul><li>Sent when UE is no longer in range of a POA with a different edge service</li><li>Triggered by a POAS-IN-RANGE event sent to MEEP Controller</li></ul> </li></ul>
+stateTransferTrigger   | NET-LOC-IN-RANGE | The following state transfer events are sent to trigger UE state transfer:<ul><li>STATE-TRANSFER-START:<ul><li>Sent when UE is in range of a POA with a different edge service instance</li><li>Triggered by a POAS-IN-RANGE event sent to Sandbox Controller</li></ul> <li>STATE-TRANSFER-COMPLETE: <ul><li>Sent when UE moves to a POA with a different edge service instance</li><li>Triggered by a UE-MOBILITY event sent to Sandbox Controller</li></ul> <li>STATE-TRANSFER-CANCEL:<ul><li>Sent when UE is no longer in range of a POA with a different edge service</li><li>Triggered by a POAS-IN-RANGE event sent to Sandbox Controller</li></ul> </li></ul>
 sessionTransferMode    | FORCED           | Session between UE & Edge App instance is forcefully dropped after STATE-TRANSFER-COMPLETE event
 loadBalancingAlgorithm | HOP-COUNT        | Target multi-edge app instance is determined using minimum hop count to reach service
 
@@ -42,7 +43,7 @@ The following figure presents the MG creation and application instance registrat
 [![me-app-deploy.](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/edge-app-state-transfer-deployment.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/edge-app-state-transfer-deployment.png)
 
 1. On scenario deployment, MG Manager service creates the Mobility Group(s)
-2. Ctrl Engine (via the Virt Engine) deploys the multi-edge application instances
+2. Sandbox Controller (via the Virt Engine) deploys the multi-edge application instances
 3. Upon start-up, multi-edge application instances register to the MG Manager
     - POST /mg/multi-edge-svc/app/multi-edge-app1
     - POST /mg/multi-edge-svc/app/multi-edge-app2
@@ -54,7 +55,7 @@ The MG Manager service REST API endpoint used for transferring edge application 
 The MG Application REST API endpoint used for handling UE state transfer events is the following:
 - /mg/event
 
-The AdvantEDGE Controller REST API endpoint used for injecting UE Mobility events is the following:
+The AdvantEDGE Sandbox Controller REST API endpoint used for injecting UE Mobility events is the following:
 - /events
 
 The following figure presents the UE State Transfer procedure.
@@ -62,7 +63,7 @@ The following figure presents the UE State Transfer procedure.
 [![me-app-runtime.](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/edge-app-state-transfer-runtime.png)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/images/edge-app-state-transfer-runtime.png)
 
 1. At connection time, UE traffic is routed to the closest multi-edge app instance (multi-edge-app1)
-2. A UE Mobility event is sent to the MEEP Ctrl Engine to simulate a change of POA
+2. A UE Mobility event is sent to the Sandbox Controller to simulate a change of POA
     - POST /events {UE-MOBILITY}
 3. MG Manager processes change of POA and determines that UE is now closest to a new multi-edge app instance (multi-edge-app2)
 4. MG Manager sends a state transfer event on the initial multi-edge app instance (multi-edge-app1)
@@ -76,4 +77,4 @@ The following figure presents the UE State Transfer procedure.
 
 ## UE State Transfer on PoAs in Range Event
 
-> *Note: In cases where UE state transfer is required before a UE Mobility event occurs, the MG Manager service may be used to trigger a state transfer on a AdvantEDGE Controller POAS-IN-RANGE event. This is the default MG Manager behavior, however the Demo Applications provided with the AdvantEDGE platform do not use this functionality. More details will be provided at a later time or upon request.*
+> *Note: In cases where UE state transfer is required before a UE Mobility event occurs, the MG Manager service may be used to trigger a state transfer on a AdvantEDGE Sandbox Controller POAS-IN-RANGE event. This is the default MG Manager behavior, however the Demo Applications provided with the AdvantEDGE platform do not use this functionality. More details will be provided at a later time or upon request.*

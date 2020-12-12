@@ -70,6 +70,7 @@ npm run cy:open
 
 
 ## Code Coverage
+(THIS SECTION IS OUTDATED - CODE COVERAGE NEEDS TO BE REWORKED)
 AdvantEDGE core micro-services can be instrumented with code coverage instrumentation; when used in conjunction with Cypress or other system tests (manual or proprietary), it will provide an overview of the code coverage.
 
 The following is a summary of the steps to enable code coverage measurement in AdvantEDGE:
@@ -83,4 +84,3 @@ Once testing is completed
 > Build, dockerize  & deploy will instrument and execute core micro-services so they measure code coverage.
 > When terminated gracefully, the core micro-services will store the code coverage result in the following location: `~/.meep/codecov/<micro-service-name>/codecov-<micro-service-name>.out`
 - For convenience, code coverage reports can be generated using `meepctl test`
-

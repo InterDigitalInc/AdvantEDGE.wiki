@@ -6,6 +6,13 @@ AdvantEDGE development environment prerequisites:
 - [Linters](#linters)
 - [IDE](#IDE)
 
+## Development Environment Installation
+
+AdvantEDGE development environment installation procedures can be performed manually or automatically.
+
+- To install **manually** - Read through the following sections
+- To install using **Ansible** (_beta-feature_) - follow this [link](https://github.com/InterDigitalInc/AdvantEDGE/wiki/install-with-ansible)
+
 ## Ubuntu
 
 See [Ubuntu runtime setup](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment#ubuntu)

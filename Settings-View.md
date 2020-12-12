@@ -6,6 +6,8 @@ The Settings view is divided into the following sections:
 - [Local Storage Settings](#local-storage-settings)
 - [About Information](#about-information)
 
+> **NOTE:**  Other views can be found in the [GUI Overview wiki page](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gui-overview)
+
 ## Headline Bar
 This bar is always visible within the Settings view. It provides a single button to reach this wiki page.
 

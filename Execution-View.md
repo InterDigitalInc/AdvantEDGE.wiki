@@ -10,8 +10,34 @@ The Execution view is divided into the following sections:
 - [Replay event pane](#replay-event-pane)
 - [Process status table](#process-status-table)
 
+> **NOTE:**  Other views can be found in the [GUI Overview wiki page](https://github.com/InterDigitalInc/AdvantEDGE/wiki/gui-overview)
+
 ## Headline Bar
 This bar is always visible within the Execution view. It provides the following buttons:
+
+### Sandbox
+Drop-down menu for selecting a sandbox to use:
+- Menu list includes all existing sandboxes
+- Selecting a sandbox updates the Execution View with the current sandbox state
+
+### NEW
+Create a new sandbox:
+- Opens a dialog prompt for a new sandbox name
+  - Validates the sandbox name format & length
+- Creates a new sandbox
+  - Creates & starts new sandbox pods
+  - Enables scenario deployment buttons
+
+> **NOTE:** Operation fails silently if a sandbox with the same name already exists. In this case you must click on _NEW_ again and enter a unique sandbox name.
+
+### DELETE
+Delete the selected sandbox:
+- Opens a dialog to confirm delete action
+- Deletes the sandbox
+  - Removes the sandbox pods
+  - Disables scenario deployment buttons until a new sandbox is selected or created
+
+> **NOTE:** Scenario pods running in the sandbox will also be removed when deleting a sandbox.
 
 ### DEPLOY
 Activate a scenario:
@@ -130,6 +156,8 @@ Drop-down menu to select the network element to be moved.
 #### Destination
 Drop-down menu to select the parent network element where the target element should be moved. This list is filtered to display valid destinations according to the selected target element.
 
+When destination is set to _DISCONNECTED_, 100% packet loss is set on the selected target element to simulate network connectivity loss.
+
 ### NETWORK-CHARACTERISTICS-UPDATE
 This event provides network characteristics that must be applied to a specific network element. The following options must be configured:
 
@@ -153,6 +181,9 @@ Toggles automatic generation of mobility events.
 
 ### PoA-in-Range
 Generates the PoA in range events necessary for the state transfer service.
+
+### Network Characteristics
+Toggles automatic generation of network characteristic update events.
 
 ## Replay Event Pane
 This pane provides the following controls for replay file execution in the backend:

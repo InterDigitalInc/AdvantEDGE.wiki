@@ -13,19 +13,25 @@ This section describes how to learn, integrate and use the various AdvantEDGE AP
 - [APIs Overview](#apis-overview) - High level description
 - [Working with APIs](#working-with-apis) - Finding/Viewing/Experimenting/Interfacing<br>
   - Micro-Service APIs:
-    - [Platform Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-platform-ctrl)
-    - [Sandbox Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-sandbox-ctrl)
-    - [Monitoring Engine API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-mon-engine)
-    - [GIS Engine API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-gis-engine)
-    - [Metrics API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-metrics)
-    - [Location API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-location)
-    - [RNIS API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-rnis)
-    - [Application State Transfer API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-application-state-transfer)
+    - [Platform Controller API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-platform-ctrl/README.md)
+    - [Sandbox Controller API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-sandbox-ctrl/README.md)
+    - [Monitoring Engine API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-mon-engine/README.md)
+    - [GIS Engine API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-gis-engine/README.md)
+    - [Metrics API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-metric-engine-v2/README.md)
+    - [Location API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-location/README.md)
+    - [RNIS API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-rnis/README.md)
+    - [WAIS API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-wais/README.md)
+    - [Application State Transfer API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-mg-manager/README.md)
   - Notification APIs:
-    - [Metrics Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-metrics)
-    - [Location Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-location)
-    - [RNIS Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-rnis)
-    - [Application State Transfer Notification API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-notif-application-state-transfer)
+    - [Metrics Notification API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-metrics-engine-notif/README.md)
+    - [Application State Transfer Notification API](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-mg-manager-notif/README.md)
+
+
+  We currently do not provide documentation on ETSI MEC Services (Location, RNIS & WAIS) in markdown format in the Wiki; instead they are documented via SwaggerUI documentation. If AdvantEDGE is running, SwaggerUI API details are available here `https://<your-platform-ip>/<your-sandbox-name>/api`; alternatively we provide links to SwaggerUI publicly hosted on ETSI Forge (look for `Callbacks` under the Subscription endpoints):
+  - [Location API on ETSI Forge](https://forge.etsi.org/swagger/ui/?url=https://forge.etsi.org/gitlab/mec/gs013-location-api/raw/stf593/LocationAPI.yaml)
+  - [RNIS API  on ETSI Forge](https://forge.etsi.org/swagger/ui/?url=https://forge.etsi.org/gitlab/mec/gs012-rnis-api/raw/stf593/RniAPI.yaml)
+  - [WAIS API  on ETSI Forge](https://forge.etsi.org/swagger/ui/?url=https://forge.etsi.org/gitlab/mec/gs028-wai-api/raw/stf593/WlanInformationApi.yaml)
+
 
 ## APIs Overview
 AdvantEDGE is a RESTful system and as such it exposes various REST-compliant APIs. These allow external users to interact with the platform.
@@ -41,9 +47,10 @@ The following edge services are currently offered:
 
 Service | Description
 ---------|------------
-_[Location](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-location)_   | An Edge Service that allow edge application to learn & be notified of UE location based on ETSI-MEC 013 Location API specification
-_[Radio Network Information](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-rnis)_   | An Edge Service that allow edge application to learn & be notified about radio network conditions, measurement information related to the user plane (3GPP) and devices connected to the radio node(s) based on ETSI-MEC 012 RNIS API specification
-_[Application State Transfer](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-application-state-transfer)_ | An Edge Service that facilitates UE state transfer between edge application instances
+_[Location](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-location/README.md)_   | An Edge Service that allow edge application to learn & be notified of UE location based on ETSI-MEC 013 Location API specification
+_[Radio Network Information](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-rnis/README.md)_   | An Edge Service that allow edge application to learn & be notified about cellular radio network conditions, measurement information related to the user plane (3GPP) and devices connected to the radio node(s) based on ETSI-MEC 012 RNIS API specification
+_[WLAN Access Information](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-wais/README.md)_   | An Edge Service that allow edge application to learn & be notified about WLAN radio network conditions and devices connected to the WLAN node(s) based on ETSI-MEC 028 WAIS API specification
+_[Application State Transfer](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/api-mg-manager/README.md)_ | An Edge Service that facilitates UE state transfer between edge application instances
 
 ## Working with APIs
 AdvantEDGE follow the [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification) (OAS) standard to define the platform APIs. Our APIs are currently aligned on OAS 2.0 version of the standard (formerly known as Swagger 2.0)
