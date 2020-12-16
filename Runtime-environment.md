@@ -214,7 +214,9 @@ Versions we use:
 
 - 3.3 <br> _(Helm v2 deprecated)_
 
-> NOTE: Procedure is slightly different when upgrading Helm v2 to v3 versus installing Helm v3 from scratch
+> NOTE1: Procedure is slightly different when upgrading Helm v2 to v3 versus installing Helm v3 from scratch
+
+> NOTE2: If you are still using AdvantEDGE v1.5 or lower - here's the [Helm v2 documentation](https://github.com/InterDigitalInc/AdvantEDGE/wiki/Runtime-environment/ae20aba28c186acb314ad89bad3971805eb99dbc#helm)
 
 How we do it:
 
