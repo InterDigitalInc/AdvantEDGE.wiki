@@ -1,1 +1,1 @@
-&copy; 2020  InterDigital Communications, Inc
+&copy; 2021  InterDigital Communications, Inc

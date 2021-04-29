@@ -2,15 +2,22 @@
 
 ------
 
-> **_NEW!_**  --  Reaching out to the team is now easier than ever:  -- just initiate a [discussion](https://github.com/InterDigitalInc/AdvantEDGE/discussions)
+**_What's New!_** 
+
+:zap: **v1.7.0 cool features :sunglasses: :point_right: [**process lifecycle API**](https://github.com/InterDigitalInc/AdvantEDGE/wiki/overview-features#process-lifecyle) and [**cellular connectivity API**](https://github.com/InterDigitalInc/AdvantEDGE/wiki/overview-features#cellular-connectivity-control) - open-up new edge experiments**
+
+:zap:  **Wiki refresh was overdue :shamrock: Hope the :sparkles: new structure & [**Sitemap**](https://github.com/InterDigitalInc/AdvantEDGE/wiki/project-sitemap) :sparkles: make it easier to navigate**
+
+:zap: **"_Old New_" :wink: you can still easily reach out to the team by initiating [:octocat: **Discussion**](https://github.com/InterDigitalInc/AdvantEDGE/discussions)**
 
 ------
 
+## What is AdvantEDGE?
 AdvantEDGE is a Mobile Edge Emulation Platform (MEEP) that runs on Docker & Kubernetes.
 
 AdvantEDGE provides an emulation environment, enabling experimentation with Edge Computing Technologies, Applications, and Services.  The platform facilitates exploring edge / fog deployment models and their impact on applications and services in short and agile iterations.
 
-## Motivation
+#### Motivation
 
 - [x] **Accelerate Mobile Edge Computing adoption**
 - [x] **Help Discover new edge application use cases & services**
@@ -19,78 +26,30 @@ AdvantEDGE provides an emulation environment, enabling experimentation with Edge
   - How do network characteristics (such as latency, jitter, and packet loss) impact my application or service?
   - How will my application behave when the user moves within and across access networks?
 
-## Intended Users
+#### Intended Users
 
 - [x] **Edge Application Developers**
 - [x] **Edge Network and Service Designers**
 - [x] **Edge Researchers**
 - [x] **Technologists that are simply interested learning how the Edge works**
 
-## Concepts
-
-Understanding AdvantEDGE core concepts is necessary to effectively use the platform.
-
-Before getting started we recommend familiarity with key [AdvantEDGE platform concepts](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
-
 ## Getting started
+[:one: :heavy_minus_sign: **Familiarize with Architecture and Features**](https://github.com/InterDigitalInc/AdvantEDGE/wiki/overview-architecture)
 
-- [Setup runtime environment (Ubuntu/Dockers/Kubernetes/Helm)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/runtime-environment)
+[:two: :heavy_minus_sign: **Setup environment**](https://github.com/InterDigitalInc/AdvantEDGE/wiki/env-hw)
 
-- Clone the AdvantEDGE repo
-  ```
-  git clone https://github.com/InterDigitalInc/AdvantEDGE.git
-  ```
-  > **Note:** Assumes local gitdir = `~/AdvantEDGE`
+[:three: :heavy_minus_sign: **Deploy platform**](https://github.com/InterDigitalInc/AdvantEDGE/wiki/mgmt-workflow)
 
-- Obtain AdvantEDGE binaries
-  - [Build from source](#building)
-  - Optionally use pre-built binaries (from GitHub release)
-    ```
-    # Get bin folder tarball from desired release
-    cd ~/AdvantEDGE
-    tar -zxvf advantedge.<version>.linux-amd64.tar.gz
-    ```
+[:four: :heavy_minus_sign: **Start using AdvantEDGE**](https://github.com/InterDigitalInc/AdvantEDGE/wiki/usage-workflow)
 
-- Setup [*meepctl*](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/docs/meepctl/meepctl.md) tool
-  - Copy to an executable path
-    ```
-    sudo cp ~/AdvantEDGE/bin/meepctl/meepctl /usr/local/bin/
-    ```
-  - Configure
-    ```
-    meepctl config ip <your-node-ip>
-    meepctl config gitdir /home/<user>/AdvantEDGE
-    ```
-
-- [Deploy AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deploy-advantedge)
-
-- Use AdvantEDGE
-  - Configure, deploy & monitor scenarios as defined in wiki **USE** section
-  - Start with [basic operations](https://github.com/InterDigitalInc/AdvantEDGE/wiki/basic-operation)
-
-## Building
-
-- [Setup development environment (Ubuntu/Go/Node.js/NPM/Linters)](https://github.com/InterDigitalInc/AdvantEDGE/wiki/development-environment)
-
-- Clone the AdvantEDGE repo<br>
-  `git clone https://github.com/<your-fork>/AdvantEDGE.git`<br>
-  (*assuming local gitdir =* `~/AdvantEDGE`)
-
-- [Build AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki/build-advantedge)
-
-## Testing
-
-The AdvantEDGE platform test procedures are described [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/test-advantedge)
 
 ## How to Contribute
-As of June 2020, we can accept contributions to the project.
+If you like this project and would like to participate in its evolution, you can find information on contributing [**here**](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/CONTRIBUTING.md)
 
-If you like this project and would like to participate in its evolution, you can find information on contributing [here](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/CONTRIBUTING.md)
-
-We welcome questions, feedback and improvement suggestions via [Git Discussions](https://github.com/InterDigitalInc/AdvantEDGE/discussions) and bugs reporting via [Git Issues](https://github.com/InterDigitalInc/AdvantEDGE/issues)
+We welcome questions, feedback and improvement suggestions via [:octocat:**Discussion**](https://github.com/InterDigitalInc/AdvantEDGE/discussions) and bugs reporting via [:octocat: **Issues**](https://github.com/InterDigitalInc/AdvantEDGE/issues)
 
 Hope to hear from you...
 
 ## Licensing
 
-AdvantEDGE is licensed under under the [Apache License, Version 2.0](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/LICENSE)
+AdvantEDGE is licensed under under the [**Apache License, Version 2.0**](https://github.com/InterDigitalInc/AdvantEDGE/blob/master/LICENSE)
