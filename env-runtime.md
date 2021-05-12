@@ -28,18 +28,38 @@ Versions we use:
 ----
 ## Dockers
 
-We typically use the convenience script procedure for the community edition from [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+We typically install Docker Engine using the repository installation procedure from [here](https://docs.docker.com/engine/install/ubuntu/)
 
 Versions we use:
 
-- 19.03 and 20.10 <br> _(versions 17.03, 18.03, 18.09 used to work - not tested anymore)_
+- 19.03<br> _(versions 17.03, 18.03, 18.09 used to work - not tested anymore)_
+
+> **NOTE:** 19.03 is the latest officially supported docker version for Kuberentes installations
+
+> **NOTE:** containerd versions greater than 1.3.7 have caused pod deployment errors. See issue [#246](https://github.com/InterDigitalInc/AdvantEDGE/issues/246) for more details.
 
 How we do it:
 
+###### STEP 1 - Set up the repository (first time only)
 ```
-curl -fsSL https://get.docker.com -o get-docker.sh
+# Install packages
+sudo apt-get update
+sudo apt-get install apt-transport-https ca-certificates curl gnupg lsb-release
 
-sudo sh get-docker.sh
+# Add Docker official GPG key (first time only)
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+
+# Set up stable repo (first time only)
+echo \
+  "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
+
+###### STEP 2 - Install Docker Engine
+```
+# Install docker-ce & containerd
+sudo apt-get update
+sudo apt-get install docker-ce=5:19.03.15~3-0~ubuntu-bionic docker-ce-cli=5:19.03.15~3-0~ubuntu-bionic containerd.io=1.3.7-1
 
 # Add user to docker group
 sudo usermod -aG docker <your-user>
