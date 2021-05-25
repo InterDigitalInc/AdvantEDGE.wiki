@@ -39,7 +39,7 @@ There are several modes of firing events towards a scenario at runtime.
 Mode | Description
 ---------|------------
 Manual (via GUI)| From the GUI it is possible to fire events that modify the network topology or characteristics.
-Manual (via REST API) | AdvantEDGE implements the [Sandbox Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/api-sandbox-ctrl). This API is used by the GUI and provides the same capabilies; generating event programatically via the REST API is useful in certain scenarios.  
+Manual (via REST API) | AdvantEDGE implements the [Sandbox Controller API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/overview-api#sandbox-api). This API is used by the GUI and provides the same capabilies; generating event programatically via the REST API is useful in certain scenarios.  
 Automated | GIS engine introduces a geospatial aspect to scenarios. This geospatial dimention allows to define PoA and UE location and signal radius; enabling automation of various simulation aspects. The following automations are currently supported: terminal movement, mobility events, PoAs in terminal range and network characteristics. More details are available in the [Geospatial Modeling](#geospatial-modeling) section
 Replay | All events sent during a scenario session (manual or automated) are captured and can saved in a replay file. In turn, replay files can be used to re-generate events previously recorded following the same timing as originally recorded. Replay files can be executed once or replayed in a loop.
 
