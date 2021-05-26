@@ -4,6 +4,8 @@
 
 **_What's New!_** 
 
+:zap: **Our documentation is now available on [:octocat: **GitHub Pages**](https://interdigitalinc.github.io/AdvantEDGE/), enjoy easier navigation and the search feature**
+
 :zap: **v1.7.0 cool features :sunglasses: :point_right: [**process lifecycle API**](https://github.com/InterDigitalInc/AdvantEDGE/wiki/overview-features#process-lifecyle) and [**cellular connectivity API**](https://github.com/InterDigitalInc/AdvantEDGE/wiki/overview-features#cellular-connectivity-control) - open-up new edge experiments**
 
 :zap:  **Wiki refresh was overdue :shamrock: Hope the :sparkles: new structure & [**Sitemap**](https://github.com/InterDigitalInc/AdvantEDGE/wiki/project-sitemap) :sparkles: make it easier to navigate**
