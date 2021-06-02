@@ -59,7 +59,10 @@ echo \
 ```
 # Install docker-ce & containerd
 sudo apt-get update
+# Ubuntu 18.04
 sudo apt-get install docker-ce=5:19.03.15~3-0~ubuntu-bionic docker-ce-cli=5:19.03.15~3-0~ubuntu-bionic containerd.io=1.3.7-1
+# Ubuntu 20.04
+# sudo apt-get install docker-ce=5:19.03.15~3-0~ubuntu-focal docker-ce-cli=5:19.03.15~3-0~ubuntu-focal containerd.io=1.3.7-1
 
 # Add user to docker group
 sudo usermod -aG docker <your-user>
