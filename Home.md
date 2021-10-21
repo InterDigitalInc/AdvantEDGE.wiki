@@ -1,1 +1,1 @@
-Welcome to the AdvantEDGE wiki!
+## AdvantEDGE Wiki graduated to [**GitHub Pages**](https://interdigitalinc.github.io/AdvantEDGE/)
